@@ -4,7 +4,11 @@ import path from "node:path";
 function layer(file) {
   if (file.startsWith("scripts/core/")) return "core";
   if (file.startsWith("scripts/adapters/")) return "adapter";
-  if (file === "plugins/oh-my-teams/references/roles/resolve.mjs")
+  if (
+    /^plugins\/oh-my-teams\/references\/(roles|worker-models)\/resolve\.mjs$/.test(
+      file,
+    )
+  )
     return "adapter";
   if (/^scripts\/[^/]+\.mjs$/.test(file)) return "entry";
   if (file === "plugins/oh-my-teams/bin/tickets.mjs") return "installed-cli";
