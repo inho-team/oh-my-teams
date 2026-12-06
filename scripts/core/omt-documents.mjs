@@ -271,6 +271,21 @@ export function assertTaskResponse(request, response) {
         "completed task requires requested cleanup",
       );
   }
+  if (
+    report.outcome === "incomplete" &&
+    task.delivery.mode === "merge" &&
+    task.cleanup_required &&
+    report.cleanup.state !== "completed"
+  ) {
+    ensure(
+      report.cleanup.state !== "not_requested",
+      "incomplete merge must report required cleanup status",
+    );
+    ensure(
+      report.cleanup.remaining.length,
+      "incomplete merge with required cleanup must identify remaining worktrees",
+    );
+  }
 }
 
 /**

@@ -83,7 +83,7 @@ payload:
 - 수용 기준마다 met, unmet 또는 unknown과 근거를 기록하며, met에는 근거가 필요합니다.
 - 통과한 검사에는 근거가 필요하며 CI 성공은 최종 subject.commit과 연결합니다.
 - completed는 모든 수용 기준과 필수 검사, 승인 근거로 사용한 CI가 통과하고 필수 남은 일이 없는 경우에만 사용합니다.
-- incomplete에는 remaining에 남은 일을 기록합니다. 전달과 정리의 상태도 각각 기록합니다.
+- incomplete의 remaining에 남은 일을 적습니다. merge 후 필수 정리가 남으면 cleanup에 상태와 남은 워크트리를 기록합니다.
 - 원래 작업 요청과 대조하여 수용 기준을 빠뜨리거나 필수 검사의 이름·명령·필수 여부를 줄이지 않습니다.
 - 요청한 전달과 필수 정리를 모두 마쳐야 completed를 기록합니다. merge 완료에는 항상 delivery.receipt가 필요합니다.
 - verification이 있는 작업의 completed 보고는 통과한 checks에 최종 source_commit을 기록하고 요청한 필수 CI를 이름별로 한 번씩 포함해야 합니다. 대상 브랜치도 요청과 같아야 합니다.
@@ -91,7 +91,7 @@ payload:
 - 필수 독립 검토가 있으면 최종 커밋의 독립 검토 근거가 필요합니다. 원문 요청·결과의 대응과 실제 실행 ID는 소유 세션이 확인합니다.
 - 전달을 확인한 뒤 delivery.receipt에 최종 소스 SHA를 기록하고 요청의 전달 방식·대상과 대조합니다.
 - commit·merge의 관측 기록에는 delivered_commit이 필요합니다. commit은 소스 SHA와 같아야 하며 merge는 소유 세션이 소스와 결과의 연결을 확인합니다.
-- 구조 검사는 근거의 존재·진위나 실제 사용자 허가를 인증하지 않습니다. 검증 조건이 요구한 근거가 없으면 incomplete와 남은 일을 기록합니다.
+- 근거의 진위와 사용자 허가는 소유 세션이 확인합니다. 필수 근거가 없으면 incomplete로 보고합니다.
 
 ## 함께 읽을 자료
 
