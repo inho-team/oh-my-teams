@@ -16,6 +16,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 `main`과 `master` 세션은 작업 배정, 검토와 통합을 맡는다. 구현을 시작할 때는 작업이 하나여도 `kickoff`로 별도 브랜치를 사용하는 Orca 자식 워크트리에 배정한다. 이미 맡은 작업은 그 워크트리에서 이어 간다. 읽기 전용 검토에는 새 워크트리를 만들지 않는다.
 
+새 감독 워커의 모델과 추론 강도는 사용자 지정값, 선택한 에이전트의 작업 유형별 조합, 호스트 기본값 순으로 결정한다. Codex, Claude, Antigravity(Agy)의 조합과 대상 Orca 목록 조회, 실행 인자, 배정 근거 작성 방법은 [작업 유형별 모델 선택](plugins/oh-my-teams/references/worker-models/README.md)을 따른다.
+
 작업 소유권, 독립 검토와 회수 기준은 플러그인에 포함된 [세션 소유권 구조](plugins/oh-my-teams/references/architecture.md)에 정리했다. PR/MR 생성 요청만으로 병합 권한을 추정하지 않으며, 결과 전달과 워크트리 정리 상태도 각각 보고한다. Orca 명령은 설치된 버전의 `orca-cli` 가이드를 확인한 뒤 실행한다.
 
 작업 요청, 검토 요청·결과, 상태 보고, 완료 보고와 중단·인계 보고의 여섯 문서는 [YAML 문서 규칙](plugins/oh-my-teams/references/documents/protocol.yaml)을 따른다. 설치 패키지에는 JSON Schema와 YAML 예제를 포함한다. 코드는 검증한 JSON 호환 객체를 처리하며 사용자에게 보여주는 문서는 같은 데이터에서 HTML로 생성한다. 호스트의 `SKILL.md` 진입점과 도구 인자 형식은 유지한다.
