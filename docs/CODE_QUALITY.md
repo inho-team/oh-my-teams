@@ -16,6 +16,8 @@ CI 상태 구분, 재개와 삭제 응답 단절에 대한 지침 검토에는 [
 
 활성 `.mjs` 파일은 모듈 JSDoc을 작성하고 공개 export에는 인접 JSDoc을 붙인다. 공개 함수는 인자의 `@param`과 반환값의 `@returns`를 작성한다. `npm run quality`가 이 규칙과 실행문 180자 제한, core·어댑터·진입점의 의존성 방향과 순환 참조를 검사한다. 포맷은 Prettier가 결정한다. 새 클론에서는 `npm ci`를 실행한 뒤 `npm run format`, `npm run sync`, `npm run lint`, `npm test`를 차례로 실행한다. Jenkins의 정확한 실행 범위는 아래 표를 따른다.
 
+설치된 티켓 CLI에는 Git 실행, 파일 시스템 접근과 SQLite에 필요한 Node 내장 모듈 import를 허용한다. 이 CLI에서 저장소 개발 모듈과 외부 패키지를 import하면 소스 검사가 실패한다.
+
 Jenkins의 macOS checkout에는 [Git의 프로세스별 설정](https://git-scm.com/docs/git-config#ENVIRONMENT)을 사용하며 전역 설정 파일을 변경하지 않는다. 회귀 검사는 Jenkins에 선언한 환경 옵션을 실제 Git 프로세스에 적용해 값이 덮어써지는지, 빌드 밖의 값과 임시 전역 설정 파일은 그대로인지 확인한다.
 
 검증하지 않은 Orca 세션이나 워크트리를 종료됐다고 가정하지 않는다. 삭제 전에 정확한 Orca ID, 소유 세션의 종료, Git 상태와 결과 전달을 다시 확인한다. 이 규칙의 정본은 [설치되는 세션 소유권 구조](../plugins/oh-my-teams/references/architecture.md)다.
