@@ -6,7 +6,7 @@ AI가 수정 위치와 실행할 검사를 찾을 때에는 [AI 작업 안내](A
 
 ## 1. 제품의 목적과 실행 경계
 
-OMT는 Claude Code·Codex가 Orca에서 작업할 때 따르는 스킬 패키지다. 워크트리마다 소유 세션 하나가 요청 해석, 편집, 검증과 전달을 책임진다. 전문 검토자는 읽기 전용이며, 독립적인 동시 편집이 필요할 때만 별도 Orca 워크트리를 사용한다. 실제 세션·터미널·프로세스의 상태는 Orca에, 소스와 전달 결과는 Git·PR·CI에 있다.
+OMT는 Claude Code·Codex가 Orca에서 작업할 때 따르는 스킬 패키지다. 워크트리마다 소유 세션 하나가 요청 해석, 편집, 검증과 전달을 책임진다. 전문 검토자는 읽기 전용이다. 기본 브랜치에서 시작하는 구현과 독립적인 동시 편집은 별도 Orca 워크트리에 배정한다. 실제 세션·터미널·프로세스의 상태는 Orca에, 소스와 전달 결과는 Git·PR·CI에 있다.
 
 [설치 패키지](../plugins/oh-my-teams/)에는 Markdown 스킬·참조 문서, 호스트 매니페스트, JSON Schema와 YAML 예제가 들어 있다. 저장소의 Node 개발 도구는 설치 패키지 밖에 있다. `package.json`은 `private: true`이며 의존성은 모두 `devDependencies`다. 설치된 스킬을 읽는 데 저장소의 Node CLI가 필수라는 뜻이 아니다. [패키지 계약 테스트](../tests/package-contract.test.mjs)는 이 경계를 검사한다.
 
@@ -54,7 +54,7 @@ Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.js
 
 | 스킬 | 책임 | 호출·종료에서 구분할 사항 |
 |---|---|---|
-| [help](../plugins/oh-my-teams/skills/help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 일반적인 개발 요청은 현재 세션이 직접 처리한다. |
+| [help](../plugins/oh-my-teams/skills/help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 기본 브랜치에서 구현을 시작할 때에는 `kickoff`를 사용한다. |
 | [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md) | 요청받은 여러 세션의 협업·지속 감독을 시작하거나 재개한다. | 기존 실행을 먼저 대조하며 Goal과 새 워크트리를 자동으로 늘리지 않는다. |
 | [consult](../plugins/oh-my-teams/skills/consult/SKILL.md) | advisor·lawyer·auditor 목적의 읽기 전용 검토를 요청한다. | 검토자의 원문과 실행 신원을 보존하고 사용자 질문은 소유 세션을 통해 처리한다. |
 | [status](../plugins/oh-my-teams/skills/status/SKILL.md) | Orca·Git·CI의 관측을 보고한다. | 관측 완전성과 작업 성공, 결과 전달과 정리는 각각 다른 상태다. |
