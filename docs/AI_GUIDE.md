@@ -55,6 +55,7 @@ npm run sync:check
 | 문서 카드의 동기화 검사가 실패하거나 카드의 구성을 바꾼다. | [document-cards](../scripts/core/document-cards.mjs)와 [진입점](../scripts/cards.mjs)을 읽는다. 스키마에 새 구문을 추가했다면 생성기가 그 구문을 표현하는지 확인한다. | [document-cards 테스트](../tests/document-cards.test.mjs)와 [카드 설명](DEVELOPMENT.md#작성용-문서-카드)을 확인한다. |
 | 완료 근거와 원래 작업의 검증 조건을 대조한다. | [task-verification](../scripts/core/task-verification.mjs)과 [작업 흐름](../plugins/oh-my-teams/references/task-workflow.md)을 읽는다. | [검증 조건 테스트](../tests/task-verification.test.mjs)와 [호스트 평가 기준](../evals/TASK_WORKFLOW.md)을 확인한다. |
 | YAML 파싱·변환 CLI·출력 문제가 발생한다. | [documents 진입점](../scripts/documents.mjs)과 [문서 어댑터](../scripts/adapters/omt-documents.mjs)를 읽는다. | 파일·표준 입력·기존 출력 보존과 요청 대응의 CLI 테스트를 확인한다. |
+| 공유 티켓 DB 또는 CLI를 수정한다. | [티켓 CLI](../plugins/oh-my-teams/bin/tickets.mjs)와 [사용법](../plugins/oh-my-teams/references/tickets.md)을 읽는다. | [티켓 통합 테스트](../tests/tickets.test.mjs)에서 복사한 플러그인과 두 Git 워크트리의 DB 공유를 확인한다. |
 | Linux·macOS CI가 실패한다. | [Jenkinsfile](../Jenkinsfile), [.ci](../.ci/), [CI 설명](DEVELOPMENT.md#자동-품질-검사와-ci)을 읽고 실제 실패 로그를 확인한다. | [Git 환경 변수 검사](../tests/ci-git-config.test.mjs)를 확인한다. 환경 실패와 코드 실패, 건너뛴 단계를 구분한다. |
 
 ## 구현할 때 유지할 계약

@@ -7,6 +7,7 @@ function layer(file) {
   if (file === "plugins/oh-my-teams/references/roles/resolve.mjs")
     return "adapter";
   if (/^scripts\/[^/]+\.mjs$/.test(file)) return "entry";
+  if (file === "plugins/oh-my-teams/bin/tickets.mjs") return "installed-cli";
   if (/^(tests|examples)\//.test(file)) return "test";
   return "unknown";
 }
@@ -191,6 +192,8 @@ function checkDependency(file, target, findings) {
     const allowed =
       current === "test" ||
       current === "adapter" ||
+      (current === "installed-cli" &&
+        ["node:child_process", "node:fs", "node:sqlite"].includes(target)) ||
       target === "node:path" ||
       (current === "entry" && target === "node:url");
     if (!allowed) {
