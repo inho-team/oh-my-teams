@@ -74,7 +74,7 @@ export function assertCompletionEvidence({ subject, payload }) {
 }
 
 /**
- * Enforces the verification requirements explicitly recorded in the original task.
+ * Enforces merge evidence and the verification requirements of the original task.
  * @param {object} request - Validated task request, including optional verification requirements.
  * @param {object} response - Validated completion report correlated to this task.
  * @returns {void} Throws when a completed report omits required source, CI, review, or delivery evidence.
@@ -93,7 +93,10 @@ export function assertTaskVerification(request, response) {
       "delivery receipt must match requested target",
     );
   }
-  if (!verification || report.outcome !== "completed") return;
+  if (report.outcome !== "completed") return;
+  if (request.payload.delivery.mode === "merge")
+    ensure(receipt, "completed merge requires delivery receipt");
+  if (!verification) return;
   for (const check of report.checks)
     if (check.status === "passed")
       ensure(

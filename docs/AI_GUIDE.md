@@ -5,10 +5,10 @@
 ## 처음 읽을 때
 
 1. `AGENTS.md`와 실제 사용자 요청에서 작업 범위·전달 권한을 확인한다. 현재 Orca 워크트리와 소유 세션을 확인하고 기존 변경을 보존한다. Orca 명령은 해당 실행 파일의 `orca-cli` 가이드를 먼저 읽는다.
-2. [README](../README.md)에서 제품 경계를 확인한다. OMT는 스킬 패키지이며 별도의 스케줄러·역할 실행기를 제공하지 않는다. 일반 개발 요청은 현재 소유 세션이 직접 처리한다.
+2. [README](../README.md)에서 제품 경계를 확인한다. OMT는 스킬 패키지이며 별도의 스케줄러·역할 실행기를 제공하지 않는다. 기본 브랜치 세션이 구현을 배정하고 작업 브랜치의 소유 세션이 편집을 책임진다.
 3. 아래 변경 영향 표에서 관련 파일과 테스트를 찾는다. 전체 과거 분석과 평가 원본을 매번 읽을 필요는 없다.
 4. 새 체크아웃은 `npm ci`로 의존성을 복원한다. 이미 작업 중인 체크아웃은 현재 Git 상태와 필요한 기준 검사를 먼저 확인한다. 개발용 Node 버전 요구는 [package.json](../package.json)을 읽는다.
-5. 요청 종류에 맞는 `feat/`, `fix/`, `refactor/`, `docs/` 브랜치를 사용한다. `main`에서 직접 개발 커밋을 만들지 않는다. 독립적인 동시 편집이 필요한 경우에만 Orca의 별도 작업 공간으로 분리하며, 읽기 전용 검토를 위해 새 워크트리를 만들지 않는다.
+5. `main` 또는 `master`에서 구현을 시작하면 그 워크트리를 유지하고 [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md)로 별도 Orca 워크트리에 배정한다. `feat/`, `fix/`, `refactor/`, `docs/` 브랜치는 그 워크트리에서 사용한다. 읽기 전용 검토는 현재 세션에서 수행할 수 있다.
 
 다음 명령은 저장소에서 실행하는 읽기 전용 시작 점검이다. 원격과의 최신 비교가 필요하면 `git fetch origin` 후 `origin/main`과 대조한다. Git 결과만으로 Orca의 소유 세션을 추정하지 않는다.
 
@@ -93,7 +93,7 @@ git diff --check
 
 ## 문서 변환을 확인하는 방법
 
-다음 명령은 번들 예제를 검증한다. 예제의 가상 세션·커밋·허가 근거를 실제 작업 보고로 그대로 제출하지 않는다.
+다음 명령은 번들 예제를 검증한다. 병합 완료 보고는 `--task`로 원래 요청과 대조하여 `delivery.receipt`를 확인한다. 예제의 가상 세션·커밋·허가 근거를 실제 작업 보고로 그대로 제출하지 않는다.
 
 ```sh
 node scripts/documents.mjs check plugins/oh-my-teams/references/documents/review-result.example.yaml --request plugins/oh-my-teams/references/documents/review-request.example.yaml
