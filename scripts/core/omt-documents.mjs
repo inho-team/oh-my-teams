@@ -104,6 +104,15 @@ export function assertOmtDocument(value, schemaErrors) {
   return value;
 }
 
+function checkMergeCleanup(report, mode, ensure) {
+  if (mode !== "merge") return;
+  const { state, remaining } = report.cleanup;
+  ensure(
+    (state === "completed" || state === "not_requested") && !remaining.length,
+    "completed merge requires confirmed cleanup or no worktrees to reclaim",
+  );
+}
+
 function checkCi(check, head, ensure) {
   if (!["unregistered", "unknown"].includes(check.status))
     ensure(check.build_id, "observed CI execution requires build_id");
@@ -180,6 +189,7 @@ function checkLifecycle({ kind, subject, payload }, ensure) {
         ensure(check.evidence.length, "passed checks require evidence");
     for (const check of payload.ci) checkCi(check, subject.commit, ensure);
     if (payload.outcome === "completed") {
+      checkMergeCleanup(payload, payload.delivery.receipt?.mode, ensure);
       ensure(
         results.every((item) => item.result === "met"),
         "completed outcome requires all acceptance criteria to be met",
@@ -270,6 +280,7 @@ export function assertTaskResponse(request, response) {
         report.cleanup.state === "completed",
         "completed task requires requested cleanup",
       );
+    checkMergeCleanup(report, task.delivery.mode, ensure);
   }
   if (
     report.outcome === "incomplete" &&
