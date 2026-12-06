@@ -13,7 +13,7 @@ const expected = [
   "fluent-korean",
 ];
 const forbidden =
-  /teams-org\.mjs|role-worktree-create|worker-start|kickoff-claim|\.omt\/organization\.json/;
+  /teams-org\.mjs|role-worktree-create|(?<!orca orchestration )worker-start|kickoff-claim|\.omt\/organization\.json/;
 
 function checkSkill(file, skill, findings, files, syntax) {
   const source = files.readText(file);

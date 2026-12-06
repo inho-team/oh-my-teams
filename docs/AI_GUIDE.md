@@ -27,6 +27,7 @@ npm run sync:check
 |---|---|---|
 | 사용자 목표와 허가 | 현재 사용자 요청과 해당 작업에서 이미 확인한 결정이다. | 분석 문서의 제안이나 예제 값을 실행 권한으로 바꾸지 않는다. |
 | 편집 소유권·전달·회수 | [설치 정책](../plugins/oh-my-teams/references/architecture.md)과 관련 스킬이다. | 새 등록부를 만들어 Orca 상태를 복제하지 않는다. |
+| 자식 작업의 결과 회신 | [자식 작업의 결과 회신](../plugins/oh-my-teams/references/result-reporting.md)과 현재 Orca CLI의 가이드다. | Orca 실행 결과와 PR 검증·병합·정리 조건을 각각 확인한다. |
 | 실행 환경 점검 | [환경 진단](../plugins/oh-my-teams/references/diagnostics.md)의 점검 ID와 판정이다. | `unknown`을 `pass`로 채우지 않으며 진단 중에 상태를 바꾸지 않는다. |
 | 실행·세션·인스턴스 | 현재 호스트의 Orca 관측이다. | 불완전한 목록과 응답 유실을 종료·삭제 성공으로 해석하지 않는다. |
 | 소스·전달·검사 | 실제 Git SHA, PR·CI와 해당 로그다. | 이전 HEAD의 검사와 자기 검토를 최신 독립 검토의 승인으로 사용하지 않는다. |
