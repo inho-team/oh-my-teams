@@ -94,7 +94,7 @@ const result = synchronize(false, options);
 
 3.3.0의 선택적 `task_request.payload.verification`은 `required_ci`의 이름·대상 브랜치 목록, `independent_review`, `delivery_receipt`를 정의한다. 이 조건이 있는 작업의 완료 보고는 통과한 검사에 최종 SHA인 `source_commit`을 기록하고, 요청한 CI를 정확히 한 번씩 포함해야 한다. 독립 검토가 필수이면 `reviews`에 최종 커밋·구현 세션과 연결된 다른 검토 실행의 `no_findings` 결과와 원문 근거가 필요하다. 원문 요청·결과의 대응은 소유 세션이 확인한다. 상세 검사 구현은 [task-verification.mjs](../scripts/core/task-verification.mjs)에 있다.
 
-`delivery.receipt`는 관측한 방식·대상·소스 SHA·시각·근거를 기록한다. `--task` 대조는 요청의 방식·대상과 정확히 일치하는지 확인한다. `commit`과 `merge`는 `delivered_commit`도 필요하며 commit 전달은 소스 SHA와 같아야 한다. merge는 결과 SHA가 다를 수 있으므로 실제 포함 관계를 소유 세션이 확인한다. 새 필드는 선택적이며 이전 여섯 예제와 호출 형식을 유지한다. 검증 조건이 없는 기존 요청의 통과를 새 검증 조건의 충족으로 해석하지 않는다.
+`delivery.receipt`는 관측한 방식·대상·소스 SHA·시각·근거를 기록한다. `--task` 대조는 요청의 방식·대상과 정확히 일치하는지 확인한다. 병합 요청을 `completed`로 보고하려면 `verification` 설정과 관계없이 `delivery.receipt`가 필요하다. `commit`과 `merge`는 `delivered_commit`도 필요하며 commit 전달은 소스 SHA와 같아야 한다. merge는 결과 SHA가 다를 수 있으므로 실제 포함 관계를 소유 세션이 확인한다. 이전 여섯 예제와 호출 형식을 유지한다. 검증 조건이 없는 기존 요청의 통과를 새 검증 조건의 충족으로 해석하지 않는다.
 
 검증기는 네트워크 조회를 실행하지 않는다. 전달 URL의 실재, PR의 실제 base branch·head SHA, 빌드 로그와 검토 원문의 진위를 소유 세션이 확인한 뒤 기록한다. 임의의 근거 문자열이 구조 검사를 통과하는 것은 외부 전달의 증명이 아니다. 새 필드와 반례는 [검증 조건 테스트](../tests/task-verification.test.mjs), 호스트 행동의 후속 평가는 [작업 흐름 평가](../evals/TASK_WORKFLOW.md)를 따른다.
 

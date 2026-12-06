@@ -93,7 +93,7 @@ git diff --check
 
 ## 문서 변환을 확인하는 방법
 
-다음 명령은 번들 예제를 검증한다. 예제의 가상 세션·커밋·허가 근거를 실제 작업 보고로 그대로 제출하지 않는다.
+다음 명령은 번들 예제를 검증한다. 병합 완료 보고는 `--task`로 원래 요청과 대조하여 `delivery.receipt`를 확인한다. 예제의 가상 세션·커밋·허가 근거를 실제 작업 보고로 그대로 제출하지 않는다.
 
 ```sh
 node scripts/documents.mjs check plugins/oh-my-teams/references/documents/review-result.example.yaml --request plugins/oh-my-teams/references/documents/review-request.example.yaml

@@ -225,6 +225,25 @@ test("verification requirements reject duplicate CI names and impossible deliver
   assert.doesNotThrow(() => parseOmtDocument(stringify(request)));
 });
 
+for (const verification of ["optional receipt", "legacy request"]) {
+  test(`completed merge requires a receipt with ${verification}`, () => {
+    const request = task();
+    request.payload.delivery.mode = "merge";
+    request.payload.delivery.authorization =
+      "Test fixture permits merging into main.";
+    if (verification === "legacy request") delete request.payload.verification;
+    else request.payload.verification.delivery_receipt = false;
+
+    const report = completion();
+    delete report.payload.delivery.receipt;
+
+    assert.throws(
+      () => verify(report, request),
+      /completed merge requires delivery receipt/,
+    );
+  });
+}
+
 test("merge receipts preserve both implementation and resulting merge commit identities", () => {
   const request = task();
   request.payload.delivery.mode = "merge";
@@ -242,6 +261,8 @@ test("merge receipts preserve both implementation and resulting merge commit ide
 });
 
 test("an incomplete report can preserve missing evidence without reducing the requested gates", () => {
+  const request = task();
+  request.payload.delivery.mode = "merge";
   const report = completion();
   report.payload.outcome = "incomplete";
   report.payload.remaining = [
@@ -252,7 +273,7 @@ test("an incomplete report can preserve missing evidence without reducing the re
   report.payload.checks[0].status = "unknown";
   delete report.payload.checks[0].source_commit;
   report.payload.delivery = { state: "unknown", reference: null };
-  assert.equal(verify(report).payload.outcome, "incomplete");
+  assert.equal(verify(report, request).payload.outcome, "incomplete");
   report.payload.outcome = "completed";
   report.payload.remaining = [];
   assert.throws(() => verify(report), /mandatory checks/);
