@@ -260,6 +260,95 @@ test("merge receipts preserve both implementation and resulting merge commit ide
   assert.doesNotThrow(() => verify(report, request));
 });
 
+test("a merged kickoff task stays incomplete until its required cleanup is confirmed", () => {
+  const request = task();
+  request.payload.delivery.mode = "merge";
+  assert.equal(request.payload.cleanup_required, true);
+  const report = completion();
+  report.payload.delivery.receipt.mode = "merge";
+  report.payload.delivery.receipt.delivered_commit = "b".repeat(40);
+  const worktree =
+    "child-worktree-id: 소유 세션 종료와 회수 여부를 확인해야 합니다.";
+
+  for (const state of ["pending", "preserved", "unknown", "not_requested"]) {
+    report.payload.cleanup = {
+      state,
+      remaining: state === "preserved" ? [worktree] : [],
+    };
+    assert.throws(
+      () => verify(report, request),
+      /requested cleanup|confirmed cleanup/,
+    );
+  }
+  report.payload.outcome = "incomplete";
+  report.payload.remaining = [worktree];
+  assert.throws(() => verify(report, request), /required cleanup status/);
+  for (const state of ["pending", "preserved", "unknown"]) {
+    report.payload.cleanup = { state, remaining: [] };
+    if (state !== "preserved")
+      assert.throws(() => verify(report, request), /remaining worktrees/);
+    report.payload.cleanup.remaining = [worktree];
+    assert.doesNotThrow(() => verify(report, request));
+  }
+
+  report.payload.outcome = "completed";
+  report.payload.remaining = [];
+  report.payload.cleanup = { state: "completed", remaining: [] };
+  assert.doesNotThrow(() => verify(report, request));
+
+  request.payload.cleanup_required = false;
+  report.payload.cleanup.state = "not_requested";
+  assert.doesNotThrow(() => verify(report, request));
+});
+
+test("merge completion cannot report unresolved cleanup even when cleanup was not requested", () => {
+  const request = task();
+  request.payload.delivery.mode = "merge";
+  request.payload.cleanup_required = false;
+  const report = completion();
+  report.payload.delivery.receipt.mode = "merge";
+  report.payload.delivery.receipt.delivered_commit = "b".repeat(40);
+  const standalone = () => parseOmtDocument(stringify(report));
+  const worktree = "child-worktree-id: 회수 여부를 확인해야 합니다.";
+
+  for (const state of ["pending", "preserved", "unknown", "not_requested"]) {
+    report.payload.cleanup = { state, remaining: [worktree] };
+    assert.throws(standalone, /completed merge requires confirmed cleanup/);
+    assert.throws(
+      () => verify(report, request),
+      /completed merge requires confirmed cleanup/,
+    );
+  }
+
+  delete request.payload.verification;
+  report.payload.cleanup.state = "pending";
+  assert.throws(
+    () => verify(report, request),
+    /completed merge requires confirmed cleanup/,
+  );
+  report.payload.outcome = "incomplete";
+  report.payload.remaining = [worktree];
+  assert.doesNotThrow(standalone);
+  assert.doesNotThrow(() => verify(report, request));
+
+  report.payload.outcome = "completed";
+  report.payload.remaining = [];
+  for (const state of ["completed", "not_requested"]) {
+    report.payload.cleanup = { state, remaining: [] };
+    assert.doesNotThrow(standalone);
+    assert.doesNotThrow(() => verify(report, request));
+  }
+
+  report.payload.cleanup = { state: "pending", remaining: [worktree] };
+  for (const mode of ["pr", "commit"]) {
+    request.payload.delivery.mode = mode;
+    report.payload.delivery.receipt.mode = mode;
+    report.payload.delivery.receipt.delivered_commit = report.subject.commit;
+    assert.doesNotThrow(standalone);
+    assert.doesNotThrow(() => verify(report, request));
+  }
+});
+
 test("an incomplete report can preserve missing evidence without reducing the requested gates", () => {
   const request = task();
   request.payload.delivery.mode = "merge";
