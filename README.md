@@ -40,7 +40,7 @@ codex plugin marketplace add /absolute/path/to/oh-my-teams
 codex plugin add oh-my-teams@oh-my-teams
 ```
 
-Orca와 Git을 사용할 수 있어야 한다. 플러그인은 사용자 설정 파일에 직접 쓰지 않으며 별도의 Node 런타임, 모델 라우터 또는 OpenCodex 설치가 필요하지 않다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
+Orca와 Git을 사용할 수 있어야 한다. 플러그인은 사용자 설정 파일에 직접 쓰지 않으며 모델 라우터나 OpenCodex 설치 없이 동작한다. 설치한 플러그인에서 Node.js 22.13 이상이 필요한 기능은 [티켓 CLI](plugins/oh-my-teams/references/tickets.md)다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
 
 ## 2.x에서 변경된 점
 
