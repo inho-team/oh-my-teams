@@ -1,5 +1,6 @@
 /** Regression checks for the skill-only 3.x package boundary. */
 import test from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -133,4 +134,95 @@ test("Windows line endings preserve valid skill metadata", (t) => {
   const source = fs.readFileSync(skill, "utf8").replaceAll("\r\n", "\n");
   fs.writeFileSync(skill, source.replaceAll("\n", "\r\n"));
   assert.equal(validatePlugin(installed).status, "passed");
+});
+
+test("the installed role compiler resolves each profile and rejects invalid ownership", (t) => {
+  const installed = pluginFixture(t);
+  const entry = path.join(installed, "references/roles/resolve.mjs");
+  const run = (...args) =>
+    spawnSync(process.execPath, [entry, ...args], {
+      encoding: "utf8",
+      cwd: installed,
+    });
+  const listed = run("--list");
+  assert.equal(listed.status, 0, listed.stderr);
+  const roles = Object.keys(JSON.parse(listed.stdout));
+  assert.deepEqual(
+    roles.sort(),
+    [
+      "advisor",
+      "lawyer",
+      "auditor",
+      "code-reviewer",
+      "unity-developer",
+      "java-developer",
+      "kotlin-developer",
+      "swift-developer",
+      "csharp-developer",
+      "ui-designer",
+      "ux-designer",
+      "product-planner",
+      "qa-engineer",
+      "research-analyst",
+      "academic-writer",
+      "data-analyst",
+      "python-developer",
+      "go-developer",
+      "tripo-designer",
+      "map-designer",
+      "game-designer",
+      "technical-artist",
+      "build-release-engineer",
+    ].sort(),
+  );
+  const task = path.join(installed, "..", "request.txt");
+  const assignment = path.join(installed, "..", "assignment.json");
+  fs.writeFileSync(task, "Verify the acceptance criteria.");
+  const source = "repo::/tmp/feature";
+  const child = "repo::/tmp/qa";
+  const assign = (target, paths) =>
+    fs.writeFileSync(
+      assignment,
+      JSON.stringify({ source, target, paths, base: "a".repeat(40) }),
+    );
+  assign(source, []);
+  for (const role of roles) {
+    const result = run(role, "support", assignment, task);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(result.stdout.includes(JSON.parse(listed.stdout)[role].checks));
+    assert.match(result.stdout, /Read-only/);
+  }
+  assert.match(
+    run("constructor", "support", assignment, task).stderr,
+    /Unknown role/,
+  );
+  assert.match(
+    run("qa-engineer", "edit", assignment, task).stderr,
+    /does not allow/,
+  );
+  assign(source, ["tests/qa.mjs"]);
+  assert.match(
+    run("qa-engineer", "worker", assignment, task).stderr,
+    /separate child/,
+  );
+  assert.match(
+    run("qa-engineer", "support", assignment, task).stderr,
+    /no owned paths/,
+  );
+  assign(child, ["../outside"]);
+  assert.match(
+    run("qa-engineer", "worker", assignment, task).stderr,
+    /relative owned paths/,
+  );
+  assign(child, ["tests/qa.mjs"]);
+  for (const role of ["advisor", "lawyer", "auditor", "code-reviewer"]) {
+    assert.match(
+      run(role, "worker", assignment, task).stderr,
+      /does not allow/,
+    );
+  }
+  const worker = run("qa-engineer", "worker", assignment, task);
+  assert.equal(worker.status, 0, worker.stderr);
+  assert.ok(worker.stdout.includes("tests/qa.mjs"));
+  assert.match(worker.stdout, /Verify the acceptance criteria/);
 });
