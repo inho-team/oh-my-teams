@@ -5,7 +5,7 @@
 - DESIGN.md와 `.omd/system/{manifest,graph}.json`이 있고 `omd design-md validate DESIGN.md`가 통과하면 graph 모드를 쓴다.
 - DESIGN.md만 있으면 독립 문서 모드를 쓴다. 결박이 무효면 소유 세션이 0-D에서 사용할 디자인 시스템을 확인한다. 독립 문서 사용을 확정하면 오류를 notes에 남긴다.
 - DESIGN.md가 없으면 0-D에서 결정한다. 소유 세션은 `omd:init`의 카탈로그 질의 도구가 출력한 JSON을 `node <번들>/select-reference.mjs`의 표준 입력으로 넘긴다. 1순위를 자동으로 선택하고 ID·근거·품질은 `progress.md`에만 적는다. 방향을 교정하려면 나중에 `omd:remember`를 사용할 수 있다고 안내한다.
-- 레퍼런스는 inspired 방식의 참고 자료다. 후보가 없으면 맥락과 카탈로그 오류를 확인하고 품질에 제약이 있으면 `omd:init`의 재검증 절차를 따른다. 자동 선택과 정확한 DESIGN.md 초안 승인은 별도다. 설정 파일을 쓰는 shim 단계는 생략한다.
+- inspired 방식으로 참고한다. `omd:init`의 품질 조건을 따르고 shim은 생략한다. 초안 승인 전에 [OMD 프로젝트 검사](omd-preflight.md)를 실행한다.
 
 `node <번들>/tokens-css.mjs <프로젝트 루트> <결과 폴더>/design graph` 또는 마지막 인자 `standalone`을 쓴다. graph 모드의 검증은 실행 전에 한다. 독립 문서 모드에는 foundations·typography-assets에서 눈으로 확인한 `design/tokens.source.json`을 마련한다.
 
