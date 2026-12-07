@@ -50,9 +50,9 @@ test("plugin manifests follow the package version", () => {
   );
 });
 
-test("the owner keeps one writer per worktree and specialist calls stay read-only", () => {
+test("each worktree keeps one accountable owner and specialist calls stay read-only", () => {
   const architecture = read("plugins/oh-my-teams/references/architecture.md");
-  assert.match(architecture, /편집을 책임지는 소유 세션은 한 번에 하나/);
+  assert.match(architecture, /작업과 통합을 책임지는 소유 세션은 한 번에 하나/);
   assert.match(
     architecture,
     /호출만을 위해 워크트리나 터미널을 추가하지 않는다/,
@@ -201,13 +201,17 @@ test("the installed role compiler resolves each profile and rejects invalid owne
     /does not allow/,
   );
   assign(source, ["tests/qa.mjs"]);
-  assert.match(
-    run("qa-engineer", "worker", assignment, task).stderr,
-    /separate child/,
-  );
+  const sharedWorker = run("qa-engineer", "worker", assignment, task);
+  assert.equal(sharedWorker.status, 0, sharedWorker.stderr);
+  assert.match(sharedWorker.stdout, /Edit only owned paths/);
   assert.match(
     run("qa-engineer", "support", assignment, task).stderr,
     /no owned paths/,
+  );
+  assign("other::/tmp/qa", ["tests/qa.mjs"]);
+  assert.match(
+    run("qa-engineer", "worker", assignment, task).stderr,
+    /same repository/,
   );
   assign(child, ["../outside"]);
   assert.match(
