@@ -11,6 +11,38 @@ import {
   detectLiterals,
 } from "../plugins/oh-my-teams/references/storyboard/page-audit.js";
 
+import { selectReference } from "../plugins/oh-my-teams/references/storyboard/select-reference.mjs";
+
+test("OMD automatically takes the first ranked candidate and preserves its evidence", () => {
+  const first = {
+    id: "first",
+    fingerprint: { category: "Consumer", tone_keywords: ["warm"] },
+    quality: { status: "partial" },
+  };
+  const second = { ...first, id: "second", quality: { status: "verified_v2" } };
+  assert.deepEqual(
+    selectReference({ status: "ok", candidates: [first, second] }),
+    {
+      id: "first",
+      reason: "Consumer · warm · partial",
+      quality: "partial",
+    },
+  );
+  assert.throws(
+    () =>
+      selectReference({ status: "needs_clarification", candidates: [first] }),
+    /no ranked reference/,
+  );
+  assert.throws(
+    () =>
+      selectReference({
+        status: "ok",
+        candidates: [{ id: "missing" }, second],
+      }),
+    /lacks catalog evidence/,
+  );
+});
+
 function fixture(t) {
   const root = temporaryDirectory(t);
   const design = path.join(root, "design");
