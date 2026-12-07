@@ -11,6 +11,11 @@ const expected = [
   "disband",
   "help",
   "fluent-korean",
+  "storyboard",
+  "screen-spec",
+  "screen-board",
+  "screen-prototype",
+  "screen-check",
 ];
 const forbidden =
   /teams-org\.mjs|role-worktree-create|(?<!orca orchestration )worker-start|kickoff-claim|\.omt\/organization\.json/;

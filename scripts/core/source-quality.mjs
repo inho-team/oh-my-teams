@@ -12,6 +12,14 @@ function layer(file) {
     return "adapter";
   if (/^scripts\/[^/]+\.mjs$/.test(file)) return "entry";
   if (file === "plugins/oh-my-teams/bin/tickets.mjs") return "installed-cli";
+  if (
+    /^plugins\/oh-my-teams\/references\/storyboard\/(tokens-css|select-reference)\.mjs$/.test(
+      file,
+    )
+  )
+    return "storyboard-cli";
+  if (file === "plugins/oh-my-teams/references/storyboard/page-audit.js")
+    return "browser";
   if (/^(tests|examples)\//.test(file)) return "test";
   return "unknown";
 }
@@ -198,6 +206,8 @@ function checkDependency(file, target, findings) {
       current === "adapter" ||
       (current === "installed-cli" &&
         ["node:child_process", "node:fs", "node:sqlite"].includes(target)) ||
+      (current === "storyboard-cli" &&
+        ["node:crypto", "node:fs", "node:url"].includes(target)) ||
       target === "node:path" ||
       (current === "entry" && target === "node:url");
     if (!allowed) {

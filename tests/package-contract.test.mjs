@@ -28,7 +28,12 @@ test("the public plugin has no mandatory role runtime or bundled provider", () =
     "fluent-korean",
     "help",
     "kickoff",
+    "screen-board",
+    "screen-check",
+    "screen-prototype",
+    "screen-spec",
     "status",
+    "storyboard",
   ]);
   const pkg = JSON.parse(read("package.json"));
   assert.deepEqual(Object.keys(pkg.dependencies ?? {}), []);
@@ -68,7 +73,7 @@ test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {
     status: "passed",
-    skills: 7,
+    skills: 12,
     findings: [],
   });
 });

@@ -15,6 +15,11 @@ description: 단순화된 oh my teams 스킬과 Orca 워크트리 소유권의 �
 | `close` | 결과를 검증하고 전달하며 자식 워크트리를 회수할 때 사용한다. |
 | `disband` | 실패하거나 취소된 작업을 안전하게 중단할 때 사용한다. |
 | `fluent-korean` | 한국어 문서와 보고서의 문체를 다듬을 때 사용한다. |
+| `storyboard` | 기획서부터 화면 명세·HTML 보드·프로토타입·검수까지 단계와 확인 지점을 지휘한다. |
+| `screen-spec` | 기획서를 읽고 근거와 미정 항목을 포함한 화면 명세를 만든다. |
+| `screen-board` | DESIGN.md의 토큰으로 HTML 상태 보드를 만든다. |
+| `screen-prototype` | 승인한 보드와 명세를 바탕으로 정적 프로토타입을 만든다. |
+| `screen-check` | 명세와 보드, 프로토타입을 측정하고 대조한다. |
 
 소유권과 이전 버전의 기록은 [세션 소유권 구조](../../references/architecture.md)를 참고한다.
 
