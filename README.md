@@ -14,9 +14,9 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 | `help` | 스킬의 사용 시점을 안내한다. |
 | `fluent-korean` | 한국어 문서와 보고서의 문체를 점검한다. |
 
-`main`과 `master` 세션은 작업 배정, 검토와 통합을 맡는다. 구현을 시작할 때는 작업이 하나여도 `kickoff`로 별도 브랜치를 사용하는 Orca 자식 워크트리에 배정한다. 이미 맡은 작업은 그 워크트리에서 이어 간다. 읽기 전용 검토에는 새 워크트리를 만들지 않는다.
+`main`과 `master` 세션은 작업 배정, 검토와 통합을 맡는다. 소유 세션은 변경 규모와 성격을 보고 실행 위치를 정한다. 변경이 크거나 별도 브랜치·PR 또는 독립적인 병행 작업이 필요하면 Orca 자식 워크트리를 선호한다. 작은 수정이나 검수·확인·조사에는 현재 워크트리를 선호한다. 현재 워크트리의 워커도 배정받은 파일을 수정할 수 있으며, 소유 세션은 편집 범위가 겹치지 않도록 조정한다.
 
-새 감독 워커의 모델과 추론 강도는 사용자 지정값, 선택한 에이전트의 작업 유형별 조합, 호스트 기본값 순으로 결정한다. Codex, Claude, Antigravity(Agy)의 조합과 대상 Orca 목록 조회, 실행 인자, 배정 근거 작성 방법은 [작업 유형별 모델 선택](plugins/oh-my-teams/references/worker-models/README.md)을 따른다.
+설계·기획에는 Claude를, 수정·검수·확인·조사에는 Codex를 선호한다. Codex를 쓸 수 없거나 별도 관점이 필요하면 Antigravity(Agy)를 고려한다. 소유 세션은 작업마다 에이전트와 모델을 선택하며, 추론 강도는 Medium을 기본으로 난이도와 위험도에 따라 조정한다. 사용자 지정값이 우선한다. Codex, Claude, Antigravity(Agy)의 조합과 대상 Orca 목록 조회, 실행 인자, 배정 근거 작성 방법은 [작업 유형별 모델 선택](plugins/oh-my-teams/references/worker-models/README.md)을 따른다.
 
 작업 소유권, 독립 검토와 회수 기준은 플러그인에 포함된 [세션 소유권 구조](plugins/oh-my-teams/references/architecture.md)에 정리했다. PR/MR 생성 요청만으로 병합 권한을 추정하지 않으며, 결과 전달과 워크트리 정리 상태도 각각 보고한다. Orca 명령은 설치된 버전의 `orca-cli` 가이드를 확인한 뒤 실행한다.
 
@@ -27,6 +27,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 3.4.0에서는 외부 오케스트레이션 도구의 점검 절차 중 OMT 경계에 맞는 것만 지침으로 옮겼다. [환경 진단](plugins/oh-my-teams/references/diagnostics.md)은 고정 점검 ID와 `pass`·`warn`·`fail`·`unknown` 판정으로 Orca·Git·CI 관측을 보고하며 진단과 수리를 분리한다. [작업 흐름](plugins/oh-my-teams/references/task-workflow.md#목표를-다시-대조한다)에는 위임·통합·재개·범위 변경·완료 직전의 목표 재대조를 추가했다. `consult`에는 검토 심각도 기준, 검토 분할과 auditor의 정직성 점검 항목을 추가했다. 런타임, 훅, 모델 라우터와 상태 저장소는 추가하지 않았다.
 
 3.5.0에서는 문서 종류별 [작성 카드](plugins/oh-my-teams/references/documents/cards/)를 설치 패키지에 추가했다. 카드는 JSON Schema와 YAML 문서 규칙에서 생성한 파생 자료이며, 문서 하나를 작성할 때 필요한 필드와 규칙만 담는다. 스키마와 문서 규칙이 계속 정본이고 문서 형식은 바뀌지 않았다. 이 버전의 스킬은 아직 카드를 링크하지 않는다.
+
+3.10.0에서는 작업 유형별 에이전트와 모델을 추천값으로 정리하고, 현재 워크트리에서도 편집 범위를 지정해 워커를 실행할 수 있게 했다.
 
 ## 설치
 

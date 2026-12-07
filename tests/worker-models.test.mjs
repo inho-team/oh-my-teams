@@ -36,13 +36,13 @@ test("installed resolver returns all nine task presets", (t) => {
   const run = runner(t);
   const cases = [
     ["codex", "planning", "gpt-6.2-astra", "medium"],
-    ["codex", "implementation", "gpt-6.2-sol", "high"],
+    ["codex", "implementation", "gpt-6.2-sol", "medium"],
     ["codex", "routine", "gpt-6.1-terra", "medium"],
     ["claude", "planning", "claude-opus-5-5", "medium"],
-    ["claude", "implementation", "claude-sonnet-5-5", "high"],
+    ["claude", "implementation", "claude-sonnet-5-5", "medium"],
     ["claude", "routine", "claude-haiku-5-5", "medium"],
     ["antigravity", "planning", "gemini-4-neon", "medium"],
-    ["antigravity", "implementation", "gemini-4-carbon", "high"],
+    ["antigravity", "implementation", "gemini-4-carbon", "medium"],
     ["antigravity", "routine", "gemini-4-hydrogen", "medium"],
   ];
   for (const [agent, task, model, effort] of cases) {
@@ -83,6 +83,17 @@ test("explicit model, effort and pair preserve the requested values", (t) => {
     "--effort",
     "low",
   ]);
+  const input = catalog("codex", "custom", "medium", "high");
+  assert.deepEqual(result(run("codex", input, "--model", "custom")).args, [
+    "--model",
+    "custom",
+    "--effort",
+    "medium",
+  ]);
+  assert.deepEqual(
+    result(run("codex", input, "--model", "custom", "--effort", "high")).args,
+    ["--model", "custom", "--effort", "high"],
+  );
 });
 
 test("automatic failure falls back and explicit failure stops before launch", (t) => {
@@ -102,10 +113,9 @@ test("automatic failure falls back and explicit failure stops before launch", (t
     assert.match(rejected.stderr, /verification unavailable/);
   }
   const input = catalog("codex", "gpt-6.2-sol", "low");
-  assert.match(
-    result(run("codex", input, "--task", "implementation")).reason,
-    /Effort high/,
-  );
+  const fallback = result(run("codex", input, "--task", "implementation"));
+  assert.deepEqual(fallback.args, ["--model", "gpt-6.2-sol"]);
+  assert.match(fallback.reason, /Effort medium/);
   assert.match(
     result(run("codex", input, "--task", "planning")).reason,
     /Model gpt-6.2-astra/,
@@ -124,13 +134,13 @@ test("automatic failure falls back and explicit failure stops before launch", (t
 
 test("unclassified launches retain host defaults except for the verified local Codex policy", (t) => {
   const run = runner(t);
-  const input = catalog("codex", "gpt-6.2-sol", "low");
+  const input = catalog("codex", "gpt-6.2-sol", "medium");
   assert.deepEqual(result(run("codex", input)).args, []);
   assert.deepEqual(result(run("codex", input, "--local-mac-codex")).args, [
     "--model",
     "gpt-6.2-sol",
     "--effort",
-    "low",
+    "medium",
   ]);
   assert.deepEqual(result(run("claude", "", "--local-mac-codex")).args, []);
   assert.deepEqual(result(run("other", "", "--task", "routine")).args, []);

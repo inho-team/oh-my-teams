@@ -1,6 +1,5 @@
 /** Compile the installed role profile and assignment into a host task spec. */
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 
 const catalog = JSON.parse(
   readFileSync(new URL("./catalog.json", import.meta.url), "utf8"),
@@ -37,15 +36,8 @@ try {
       throw new Error("Support requires the same worktree and no owned paths");
     }
     if (mode === "worker") {
-      const [sourceRepo, sourcePath] = source.split("::");
-      const [targetRepo, targetPath] = target.split("::");
-      if (
-        sourceRepo !== targetRepo ||
-        resolve(sourcePath) === resolve(targetPath)
-      ) {
-        throw new Error(
-          "Worker requires a separate child worktree in the same repository",
-        );
+      if (source.split("::")[0] !== target.split("::")[0]) {
+        throw new Error("Worker requires a worktree in the same repository");
       }
       if (
         !paths.length ||
@@ -74,7 +66,7 @@ try {
     const authority =
       mode === "support"
         ? "Read-only. Do not edit, commit, or delegate. Return findings to the worktree owner."
-        : "Edit only owned paths in the target worktree. Verify the base before editing. Leave integration to the parent owner.";
+        : "Edit only owned paths in the target worktree. Verify the base before editing. Leave integration to the assigning owner.";
     const assignment = {
       role,
       mode,

@@ -4,19 +4,19 @@ import { parseArgs } from "node:util";
 
 const presets = {
   codex: {
-    planning: ["gpt-6.2-astra", "medium"],
-    implementation: ["gpt-6.2-sol", "high"],
-    routine: ["gpt-6.1-terra", "medium"],
+    planning: "gpt-6.2-astra",
+    implementation: "gpt-6.2-sol",
+    routine: "gpt-6.1-terra",
   },
   claude: {
-    planning: ["claude-opus-5-5", "medium"],
-    implementation: ["claude-sonnet-5-5", "high"],
-    routine: ["claude-haiku-5-5", "medium"],
+    planning: "claude-opus-5-5",
+    implementation: "claude-sonnet-5-5",
+    routine: "claude-haiku-5-5",
   },
   antigravity: {
-    planning: ["gemini-4-neon", "medium"],
-    implementation: ["gemini-4-carbon", "high"],
-    routine: ["gemini-4-hydrogen", "medium"],
+    planning: "gemini-4-neon",
+    implementation: "gemini-4-carbon",
+    routine: "gemini-4-hydrogen",
   },
 };
 
@@ -56,12 +56,10 @@ function resolveSelection(options) {
     task === "unclassified" &&
     options["local-mac-codex"]
   ) {
-    preset = ["gpt-6.2-sol", "low"];
+    preset = "gpt-6.2-sol";
   }
   const explicit = model !== undefined || effort !== undefined;
-  const selectedModel = model ?? preset?.[0];
-  const selectedEffort =
-    effort ?? (model === undefined ? preset?.[1] : undefined);
+  const selectedModel = model ?? preset;
   if (!selectedModel) {
     if (explicit)
       throw new Error("--effort requires --model when no task model applies");
@@ -76,11 +74,8 @@ function resolveSelection(options) {
   if (!catalog) reason = "Orca catalog verification unavailable for " + agent;
   else if (!entry)
     reason = `Model ${selectedModel} is unavailable for ${agent}`;
-  else if (
-    selectedEffort &&
-    !entry.efforts?.some?.((item) => item?.value === selectedEffort)
-  ) {
-    reason = `Effort ${selectedEffort} is unavailable for ${selectedModel}`;
+  else if (effort && !entry.efforts?.some?.((item) => item?.value === effort)) {
+    reason = `Effort ${effort} is unavailable for ${selectedModel}`;
   }
   if (reason) {
     if (explicit) throw new Error(reason);
@@ -88,11 +83,18 @@ function resolveSelection(options) {
   }
 
   const args = ["--model", selectedModel];
+  const supportsMedium = entry.efforts?.some?.(
+    (item) => item?.value === "medium",
+  );
+  const selectedEffort = effort ?? (supportsMedium ? "medium" : undefined);
   if (selectedEffort) args.push("--effort", selectedEffort);
   return {
     source: explicit ? "explicit" : "preset",
     args,
     origin: catalog.origin,
+    ...(selectedEffort
+      ? {}
+      : { reason: `Effort medium is unavailable for ${selectedModel}` }),
   };
 }
 
