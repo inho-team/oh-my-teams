@@ -24,7 +24,7 @@ test("the bundled plugin stays within the repository ceilings", () => {
   assert.deepEqual(report.findings, []);
   assert.equal(report.status, "passed");
   assert.equal(report.unit, "unicode-code-points");
-  assert.equal(report.skills.length, 7);
+  assert.equal(report.skills.length, 12);
   for (const item of report.skills) {
     assert.equal(item.documents[0].file, "SKILL.md");
     assert.equal(item.body, item.documents[0].characters);
@@ -156,5 +156,5 @@ test("the command line prints the report and succeeds for the bundled plugin", (
   const report = JSON.parse(result.stdout);
   assert.equal(report.status, "passed");
   assert.deepEqual(report.findings, []);
-  assert.equal(report.skills.length, 7);
+  assert.equal(report.skills.length, 12);
 });

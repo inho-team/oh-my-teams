@@ -289,7 +289,7 @@ test("filesystem read errors report their code and the affected file", (t) => {
   };
   const report = validatePlugin(plugin, { files: { ...files, readText } });
   assert.equal(report.status, "failed");
-  assert.equal(report.skills, 7);
+  assert.equal(report.skills, 12);
   assert.ok(
     report.findings.some(
       (item) => item.includes(file) && item.includes("EACCES"),

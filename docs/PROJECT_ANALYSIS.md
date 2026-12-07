@@ -34,9 +34,9 @@ flowchart TD
 | 위 목록 중 `scripts/adapters/` | 5 | 489 | 파일 시스템과 외부 파서를 연결한다. |
 | `tests/` | 13 | 2,747 | 테스트 파일 12개와 공통 fixture 1개다. |
 | `examples/` | 1 | 51 | 공개 API의 실행 가능한 사용 예제다. |
-| 설치 `SKILL.md` | 7 | 180 | 호스트가 선택하고 읽는 작업 지침이다. |
+| 설치 `SKILL.md` (3.11.0) | 12 | 304 | 호스트가 선택하고 읽는 작업 지침이다. |
 
-활성 `.mjs`는 합계 33개다. 가장 큰 개발 모듈은 [보고서 의미 검사·HTML 생성](../scripts/core/omt-documents.mjs)의 446줄과 [소스 품질 검사](../scripts/core/source-quality.mjs)의 348줄이다. 두 파일은 변경 영향이 집중되는 위치이지만, 파일 크기만으로 분리를 결정할 근거는 부족하다.
+위 개발 도구·테스트 규모와 활성 `.mjs` 33개는 3.3.0의 집계다. 3.11.0은 [storyboard 도입 기획안](STORYBOARD_TO_SCREEN_PLAN.md)의 스킬 5개와 브라우저 측정·토큰 변환 도구를 추가한다. 가장 큰 개발 모듈은 [보고서 의미 검사·HTML 생성](../scripts/core/omt-documents.mjs)의 446줄과 [소스 품질 검사](../scripts/core/source-quality.mjs)의 348줄이다. 두 파일은 변경 영향이 집중되는 위치이지만, 파일 크기만으로 분리를 결정할 근거는 부족하다.
 
 | 개발 의존성 | 현재 사용하는 목적 | 갱신 시 확인할 곳 |
 |---|---|---|
@@ -50,7 +50,7 @@ flowchart TD
 
 Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.json), 설치 해석 결과는 [package-lock.json](../package-lock.json)이 정본이다. 분석 문서에 별도의 버전 표를 계속 복제하지 않는다.
 
-## 3. 설치되는 일곱 스킬
+## 3. 설치되는 열두 스킬
 
 | 스킬 | 책임 | 호출·종료에서 구분할 사항 |
 |---|---|---|
@@ -61,6 +61,11 @@ Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.js
 | [close](../plugins/oh-my-teams/skills/close/SKILL.md) | 수용 기준을 검증하고 허가된 전달·회수를 수행한다. | 최신 HEAD의 검사와 필요한 독립 검토, 전달 권한과 정확한 인스턴스를 확인한다. |
 | [disband](../plugins/oh-my-teams/skills/disband/SKILL.md) | 실패·취소 시 결과를 보존하고 재개 정보를 남긴다. | 종료 요청과 실제 종료를 구분하며 미전달 결과를 보존한다. |
 | [fluent-korean](../plugins/oh-my-teams/skills/fluent-korean/SKILL.md) | 한국어 문서와 보고의 의미·문장 완결성을 점검한다. | 코드·주석·프로젝트 관례의 커밋 문구는 적용 범위와 구분한다. |
+| [storyboard](../plugins/oh-my-teams/skills/storyboard/SKILL.md) | 명세부터 검수까지 지휘한다. | 사용자 확인 지점과 독립 검토를 맡는다. |
+| [screen-spec](../plugins/oh-my-teams/skills/screen-spec/SKILL.md) | 기획서를 화면 명세로 정리한다. | 원문과 미정 상태를 구분한다. |
+| [screen-board](../plugins/oh-my-teams/skills/screen-board/SKILL.md) | OMD 토큰으로 HTML 상태 보드를 만든다. | 누락된 컴포넌트 결정은 소유 세션에 올린다. |
+| [screen-prototype](../plugins/oh-my-teams/skills/screen-prototype/SKILL.md) | 승인된 보드의 상호작용을 구현한다. | 미정 동작은 빗금으로 표시한다. |
+| [screen-check](../plugins/oh-my-teams/skills/screen-check/SKILL.md) | 명세·보드·프로토타입을 대조한다. | 측정값과 미확인 범위를 남긴다. |
 
 스킬 집합은 [plugin-validation.mjs](../scripts/core/plugin-validation.mjs)와 패키지 계약 테스트에 고정되어 있다. 새 스킬을 추가하는 변경은 파일 하나를 만드는 것으로 끝나지 않는다. 선택 설명, 공통 정책, 고정 집합과 설치 복사본의 자급성을 함께 검토해야 한다.
 

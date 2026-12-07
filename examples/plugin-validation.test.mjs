@@ -15,7 +15,7 @@ test("example: configure a bundled manifest entry point", (t) => {
   editManifest(plugin, "claude", { skills: ["./skills/"] });
   assert.deepEqual(validatePlugin(plugin), {
     status: "passed",
-    skills: 7,
+    skills: 12,
     findings: [],
   });
 });
