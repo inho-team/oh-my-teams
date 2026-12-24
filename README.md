@@ -60,7 +60,7 @@ codex plugin marketplace add /absolute/path/to/oh-my-teams
 codex plugin add oh-my-teams@oh-my-teams
 ```
 
-Orca와 Git을 사용할 수 있어야 한다. 플러그인은 사용자 설정 파일에 직접 쓰지 않으며 모델 라우터나 OpenCodex 설치 없이 동작한다. 설치한 플러그인에서 Node.js 22.13 이상이 필요한 기능은 [티켓 CLI](plugins/oh-my-teams/references/tickets.md)다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
+Orca와 Git을 사용할 수 있어야 한다. 플러그인은 `omt-setup`이 사용자의 허가를 받아 저장하는 `~/.agents/omt-models.md` 외에 사용자 설정 파일을 직접 쓰지 않으며 모델 라우터나 OpenCodex 설치 없이 동작한다. 설치한 플러그인에서 Node.js 22.13 이상이 필요한 기능은 [티켓 CLI](plugins/oh-my-teams/references/tickets.md)다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
 
 ## 2.x에서 변경된 점
 
@@ -75,7 +75,7 @@ npm run sync
 npm run verify
 ```
 
-`npm run verify`는 로컬과 GitHub Actions의 Linux·macOS·Windows 검사에서 공통으로 사용하는 진입점이며 린트와 테스트를 실행한다. `npm run quality`는 활성 소스·스킬과 설치 문서, 저장소 README·AGENTS·`docs/`·`evals/`의 링크와 앵커를 검사한다. 스킬마다 `SKILL.md`와 직접 링크한 파일의 문자 수가 정해진 상한을 넘지 않는지도 확인한다. 설치 문서의 모든 로컬 링크는 플러그인 안에서 해결돼야 한다. `npm test`는 플러그인 폴더만 복사한 설치 구조도 확인한다. `npm run sync`는 `package.json`의 버전을 마켓플레이스와 플러그인 매니페스트에 반영한다. `npm run cards`는 스키마와 문서 규칙에서 작성 카드를 다시 생성한다.
+`npm run verify`는 로컬과 GitHub Actions의 Linux·macOS·Windows 검사에서 공통으로 사용하는 진입점이며 린트와 테스트를 실행한다. `npm run quality`는 활성 소스·스킬과 설치 문서, 저장소 README·AGENTS·`docs/`·`evals/`의 링크와 앵커를 검사한다. 진입점과 절차마다 해당 문서와 직접 링크한 파일의 문자 수가 정해진 상한을 넘지 않는지도 확인한다. 설치 문서의 모든 로컬 링크는 플러그인 안에서 해결돼야 한다. `npm test`는 플러그인 폴더만 복사한 설치 구조도 확인한다. `npm run sync`는 `package.json`의 버전을 마켓플레이스와 플러그인 매니페스트에 반영한다. `npm run cards`는 스키마와 문서 규칙에서 작성 카드를 다시 생성한다.
 
 개발 모듈의 책임과 공통 함수 사용법은 [개발 도구와 공통 예제](docs/DEVELOPMENT.md)에 정리했다. 실행 가능한 예제도 `npm test`에서 함께 검사한다.
 

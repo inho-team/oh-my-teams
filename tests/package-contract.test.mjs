@@ -117,6 +117,27 @@ test("the main skill reaches every procedure and procedures are not host skills"
     );
   }
 });
+test("every task in the saved model settings maps to a resolver task", () => {
+  const setup = read("plugins/oh-my-teams/skills/omt-setup/SKILL.md");
+  const tasks = [...setup.matchAll(/^([a-z]+): </gm)].map(([, name]) => name);
+  assert.deepEqual(tasks, ["planning", "implementation", "routine", "review"]);
+  const catalog = JSON.stringify({ ok: true, result: { models: [] } });
+  for (const name of tasks) {
+    const task = name === "review" ? "routine" : name;
+    const result = spawnSync(
+      process.execPath,
+      [
+        path.join(plugin, "references/worker-models/resolve.mjs"),
+        "--agent",
+        "codex",
+        "--task",
+        task,
+      ],
+      { encoding: "utf8", input: catalog },
+    );
+    assert.equal(result.status, 0, `${name}: ${result.stderr}`);
+  }
+});
 test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {

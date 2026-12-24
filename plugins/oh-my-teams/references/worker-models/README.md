@@ -4,7 +4,7 @@ kickoff와 Orca consult에서 새 감독 워커를 시작할 때 소유 세션�
 
 아래 모델은 추천값이다. 소유 세션은 작업에 맞는 다른 모델을 선택할 수 있다. 추론 강도는 `medium`을 기본으로 사용하고, 소유 세션은 난이도와 위험도에 따라 `low`나 `high`로 조정할 수 있다. 사용자가 지정한 에이전트·모델·강도는 우선한다.
 
-배정하기 전에 `~/.agents/omt-models.md`가 있으면 읽는다. 요청에서 사용자가 지정한 값, 이 파일의 해당 업무 줄, 아래 추천값의 순서로 적용한다. 파일의 `review` 줄은 consult의 독립 검토에 사용하고, 줄이 없으면 `routine`을 따른다. `default`는 해당 인자를 전달하지 않는다는 뜻이다. 파일은 [omt-setup](../../skills/omt-setup/SKILL.md)으로 만들거나 바꾼다.
+배정하기 전에 `~/.agents/omt-models.md`가 있으면 읽는다. 요청에서 사용자가 지정한 값, 이 파일의 해당 업무 줄, 아래 추천값의 순서로 적용한다. 한 줄의 모델과 강도는 그 줄의 에이전트에만 적용한다. 사용자가 다른 에이전트를 지정하면 그 줄을 쓰지 않고 추천값에서 시작한다. 파일의 `review` 줄은 consult의 독립 검토에 사용하며, 해석기에는 `--task routine`과 그 줄의 `--model`·`--effort`를 전달한다. `review` 줄이 없으면 `routine`의 설정을 따른다. 파일은 [omt-setup](../../skills/omt-setup/SKILL.md)으로 만들거나 바꾼다.
 
 | Orca 에이전트 ID | planning | implementation | routine |
 |---|---|---|---|

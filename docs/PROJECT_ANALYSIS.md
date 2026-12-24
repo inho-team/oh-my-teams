@@ -56,7 +56,7 @@ Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.js
 
 | 스킬 | 책임 | 호출·종료에서 구분할 사항 |
 |---|---|---|
-| [help](../plugins/oh-my-teams/skills/omt-help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 기본 브랜치에서 구현을 시작할 때에는 `kickoff`를 사용한다. |
+| [help](../plugins/oh-my-teams/skills/omt-help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 실제 작업은 `omt-mode`로 시작한다. |
 | [kickoff](../plugins/oh-my-teams/references/procedures/kickoff.md) | 요청받은 여러 세션의 협업·지속 감독을 시작하거나 재개한다. | 기존 실행을 먼저 대조하며 Goal과 새 워크트리를 자동으로 늘리지 않는다. |
 | [consult](../plugins/oh-my-teams/references/procedures/consult.md) | advisor·lawyer·auditor 목적의 읽기 전용 검토를 요청한다. | 검토자의 원문과 실행 신원을 보존하고 사용자 질문은 소유 세션을 통해 처리한다. |
 | [status](../plugins/oh-my-teams/references/procedures/status.md) | Orca·Git·CI의 관측을 보고한다. | 관측 완전성과 작업 성공, 결과 전달과 정리는 각각 다른 상태다. |

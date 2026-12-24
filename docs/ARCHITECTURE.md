@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
   User["사용자 요청"] --> Host["Claude Code 또는 Codex의 소유 세션"]
-  Skills["배포: 스킬 7개와 공통 참조 문서"] --> Host
+  Skills["배포: 진입점 3개, 절차와 공통 참조 문서"] --> Host
   Host --> Orca["Orca: 워크트리·세션·실행 상태"]
   Host --> Git["Git·PR·CI: 소스와 전달 증거"]
   Dev["저장소 개발 도구: 검사·버전 동기화"] --> Skills
