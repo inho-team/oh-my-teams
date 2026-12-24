@@ -6,7 +6,7 @@ AI가 수정 위치와 실행할 검사를 찾을 때에는 [AI 작업 안내](A
 
 ## 1. 제품의 목적과 실행 경계
 
-OMT는 Claude Code·Codex가 Orca에서 작업할 때 따르는 스킬 패키지다. 워크트리마다 소유 세션 하나가 요청 해석, 편집, 검증과 전달을 책임진다. 전문 검토자는 읽기 전용이며, 독립적인 동시 편집이 필요할 때만 별도 Orca 워크트리를 사용한다. 실제 세션·터미널·프로세스의 상태는 Orca에, 소스와 전달 결과는 Git·PR·CI에 있다.
+OMT는 Claude Code·Codex가 Orca에서 작업할 때 따르는 스킬 패키지다. 워크트리마다 소유 세션 하나가 요청 해석, 편집, 검증과 전달을 책임진다. 전문 검토자는 읽기 전용이다. 3.10.0부터 소유 세션은 작업량과 성격을 보고 실행 위치를 정하며, 작은 수정은 편집 범위를 정해 현재 워크트리의 워커에게도 맡길 수 있다. 실제 세션·터미널·프로세스의 상태는 Orca에, 소스와 전달 결과는 Git·PR·CI에 있다.
 
 [설치 패키지](../plugins/oh-my-teams/)에는 Markdown 스킬·참조 문서, 호스트 매니페스트, JSON Schema와 YAML 예제가 들어 있다. 저장소의 Node 개발 도구는 설치 패키지 밖에 있다. `package.json`은 `private: true`이며 의존성은 모두 `devDependencies`다. 설치된 스킬을 읽는 데 저장소의 Node CLI가 필수라는 뜻이 아니다. [패키지 계약 테스트](../tests/package-contract.test.mjs)는 이 경계를 검사한다.
 
@@ -34,9 +34,9 @@ flowchart TD
 | 위 목록 중 `scripts/adapters/` | 5 | 489 | 파일 시스템과 외부 파서를 연결한다. |
 | `tests/` | 13 | 2,747 | 테스트 파일 12개와 공통 fixture 1개다. |
 | `examples/` | 1 | 51 | 공개 API의 실행 가능한 사용 예제다. |
-| 설치 `SKILL.md` | 7 | 180 | 호스트가 선택하고 읽는 작업 지침이다. |
+| 설치 `SKILL.md` (3.11.0) | 12 | 304 | 호스트가 선택하고 읽는 작업 지침이다. |
 
-활성 `.mjs`는 합계 33개다. 가장 큰 개발 모듈은 [보고서 의미 검사·HTML 생성](../scripts/core/omt-documents.mjs)의 446줄과 [소스 품질 검사](../scripts/core/source-quality.mjs)의 348줄이다. 두 파일은 변경 영향이 집중되는 위치이지만, 파일 크기만으로 분리를 결정할 근거는 부족하다.
+위 개발 도구·테스트 규모와 활성 `.mjs` 33개는 3.3.0의 집계다. 3.11.0은 [storyboard 도입 기획안](STORYBOARD_TO_SCREEN_PLAN.md)의 스킬 5개와 브라우저 측정·토큰 변환 도구를 추가한다. 가장 큰 개발 모듈은 [보고서 의미 검사·HTML 생성](../scripts/core/omt-documents.mjs)의 446줄과 [소스 품질 검사](../scripts/core/source-quality.mjs)의 348줄이다. 두 파일은 변경 영향이 집중되는 위치이지만, 파일 크기만으로 분리를 결정할 근거는 부족하다.
 
 | 개발 의존성 | 현재 사용하는 목적 | 갱신 시 확인할 곳 |
 |---|---|---|
@@ -50,17 +50,22 @@ flowchart TD
 
 Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.json), 설치 해석 결과는 [package-lock.json](../package-lock.json)이 정본이다. 분석 문서에 별도의 버전 표를 계속 복제하지 않는다.
 
-## 3. 설치되는 일곱 스킬
+## 3. 설치되는 열두 스킬
 
 | 스킬 | 책임 | 호출·종료에서 구분할 사항 |
 |---|---|---|
-| [help](../plugins/oh-my-teams/skills/help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 일반적인 개발 요청은 현재 세션이 직접 처리한다. |
+| [help](../plugins/oh-my-teams/skills/help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 기본 브랜치에서 구현을 시작할 때에는 `kickoff`를 사용한다. |
 | [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md) | 요청받은 여러 세션의 협업·지속 감독을 시작하거나 재개한다. | 기존 실행을 먼저 대조하며 Goal과 새 워크트리를 자동으로 늘리지 않는다. |
 | [consult](../plugins/oh-my-teams/skills/consult/SKILL.md) | advisor·lawyer·auditor 목적의 읽기 전용 검토를 요청한다. | 검토자의 원문과 실행 신원을 보존하고 사용자 질문은 소유 세션을 통해 처리한다. |
 | [status](../plugins/oh-my-teams/skills/status/SKILL.md) | Orca·Git·CI의 관측을 보고한다. | 관측 완전성과 작업 성공, 결과 전달과 정리는 각각 다른 상태다. |
 | [close](../plugins/oh-my-teams/skills/close/SKILL.md) | 수용 기준을 검증하고 허가된 전달·회수를 수행한다. | 최신 HEAD의 검사와 필요한 독립 검토, 전달 권한과 정확한 인스턴스를 확인한다. |
 | [disband](../plugins/oh-my-teams/skills/disband/SKILL.md) | 실패·취소 시 결과를 보존하고 재개 정보를 남긴다. | 종료 요청과 실제 종료를 구분하며 미전달 결과를 보존한다. |
 | [fluent-korean](../plugins/oh-my-teams/skills/fluent-korean/SKILL.md) | 한국어 문서와 보고의 의미·문장 완결성을 점검한다. | 코드·주석·프로젝트 관례의 커밋 문구는 적용 범위와 구분한다. |
+| [storyboard](../plugins/oh-my-teams/skills/storyboard/SKILL.md) | 명세부터 검수까지 지휘한다. | 사용자 확인 지점과 독립 검토를 맡는다. |
+| [screen-spec](../plugins/oh-my-teams/skills/screen-spec/SKILL.md) | 기획서를 화면 명세로 정리한다. | 원문과 미정 상태를 구분한다. |
+| [screen-board](../plugins/oh-my-teams/skills/screen-board/SKILL.md) | OMD 토큰으로 HTML 상태 보드를 만든다. | 누락된 컴포넌트 결정은 소유 세션에 올린다. |
+| [screen-prototype](../plugins/oh-my-teams/skills/screen-prototype/SKILL.md) | 승인된 보드의 상호작용을 구현한다. | 미정 동작은 빗금으로 표시한다. |
+| [screen-check](../plugins/oh-my-teams/skills/screen-check/SKILL.md) | 명세·보드·프로토타입을 대조한다. | 측정값과 미확인 범위를 남긴다. |
 
 스킬 집합은 [plugin-validation.mjs](../scripts/core/plugin-validation.mjs)와 패키지 계약 테스트에 고정되어 있다. 새 스킬을 추가하는 변경은 파일 하나를 만드는 것으로 끝나지 않는다. 선택 설명, 공통 정책, 고정 집합과 설치 복사본의 자급성을 함께 검토해야 한다.
 

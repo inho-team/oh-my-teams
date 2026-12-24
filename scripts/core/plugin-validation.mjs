@@ -11,9 +11,14 @@ const expected = [
   "disband",
   "help",
   "fluent-korean",
+  "storyboard",
+  "screen-spec",
+  "screen-board",
+  "screen-prototype",
+  "screen-check",
 ];
 const forbidden =
-  /teams-org\.mjs|role-worktree-create|worker-start|kickoff-claim|\.omt\/organization\.json/;
+  /teams-org\.mjs|role-worktree-create|(?<!orca orchestration )worker-start|kickoff-claim|\.omt\/organization\.json/;
 
 function checkSkill(file, skill, findings, files, syntax) {
   const source = files.readText(file);

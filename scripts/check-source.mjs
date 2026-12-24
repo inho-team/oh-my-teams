@@ -12,7 +12,10 @@ function modulesIn(directory, files) {
     if (ignored.has(entry.name)) return [];
     const file = path.join(directory, entry.name);
     if (entry.kind === "directory") return modulesIn(file, files);
-    return entry.kind === "file" && file.endsWith(".mjs") ? [file] : [];
+    const browserAudit = path.join("storyboard", "page-audit.js");
+    const active =
+      file.endsWith(".mjs") || file.endsWith(path.sep + browserAudit);
+    return entry.kind === "file" && active ? [file] : [];
   });
 }
 

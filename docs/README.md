@@ -12,6 +12,7 @@
 | [프로젝트 분석과 개선 계획](PROJECT_ANALYSIS.md) | 현재 구조·규모·공개 계약과 검증 한계, 개선 우선순위와 재현 방법을 확인한다. |
 | [설치되는 작업 흐름](../plugins/oh-my-teams/references/task-workflow.md) | 요청 구성, 수행 방식 선택, 검토 요청과 완료 근거 대조를 확인한다. |
 | [작업 흐름 평가](../evals/TASK_WORKFLOW.md) | 새 자동 검증 계약과 아직 실행하지 않은 호스트 행동 평가를 구분한다. |
+| [storyboard 도입 기획안](STORYBOARD_TO_SCREEN_PLAN.md) | 화면 명세·HTML 보드·프로토타입·검수의 설계와 완료 기준을 확인한다. |
 | [구조 안내](ARCHITECTURE.md) | 제품·개발 도구·외부 호스트의 경계와 처리 흐름을 확인한다. |
 | [개발 도구와 공통 예제](DEVELOPMENT.md) | 모듈 책임과 포트, 공개 API, 변경·검증 절차를 확인한다. |
 | [코드와 스킬 검증](CODE_QUALITY.md) | 자동 검사가 보장하는 범위와 놓치는 범위를 확인한다. |

@@ -2,12 +2,17 @@
   "unit": "unicode-code-points",
   "scope": "SKILL.md plus the files it links directly inside the plugin",
   "skills": {
-    "close": 19891,
-    "consult": 16031,
-    "disband": 8249,
+    "close": 22952,
+    "consult": 23313,
+    "disband": 10852,
     "fluent-korean": 3941,
-    "help": 9935,
-    "kickoff": 24140,
-    "status": 10822
+    "help": 10250,
+    "kickoff": 32824,
+    "status": 10793,
+    "storyboard": 22122,
+    "screen-spec": 4800,
+    "screen-board": 13100,
+    "screen-prototype": 6800,
+    "screen-check": 16500
   }
 }

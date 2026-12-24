@@ -54,7 +54,7 @@ payload:
 - 필수 검사가 없는 경우에는 빈 배열을 사용하며, 빈 배열을 검사 통과의 증거로 삼지 않습니다.
 - 전달하지 않는 요청은 delivery.mode를 none, target을 null로 기록합니다.
 - merge를 요청하면 실제 사용자의 허가 근거를 authorization에 기록합니다. PR 생성 허가만으로 병합을 허가받았다고 기록하지 않습니다.
-- 사용자가 정리를 완료 조건으로 요구했다면 cleanup_required를 true로 기록합니다.
+- 사용자가 요구했거나 부모의 승인된 병합 후 kickoff 자식을 회수해야 하면 cleanup_required를 true로 적습니다.
 - 새 요청은 task-workflow.md에 따라 verification에 필수 CI 이름·대상 브랜치, 독립 검토와 전달 관측 기록의 필요 여부를 정합니다. 필요하지 않은 조건을 임의로 추가하지 않습니다.
 - verification이 없는 이전 요청도 읽을 수 있지만 그 형식 검사만으로 새 검증 조건을 충족했다고 주장하지 않습니다.
 
