@@ -46,6 +46,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 4.0.0은 비호환 변경이다. 스킬 12개를 `omt-mode`, `omt-setup`, `omt-help` 세 개로 줄였다. `help`는 `omt-help`가 대신하고, 나머지 스킬의 내용은 내부 절차로 옮겨 `omt-mode`가 불러온다. `/kickoff`나 `/storyboard`처럼 이전 이름으로 직접 호출할 수 없으므로, `omt-mode`에 원하는 일이나 이전 이름을 말한다. 대응표는 [omt-help](plugins/oh-my-teams/skills/omt-help/SKILL.md)에 있다.
 
+4.0.1에서는 스킬 이름을 말하지 않은 업무 요청에서도 호스트가 `omt-mode`를 선택하도록 설명문을 고쳤다. 단순한 사실 질문과 한 단어 수정은 대상이 아니라고 함께 적었다.
+
 ## 설치
 
 이 저장소를 로컬 마켓플레이스로 추가하고 플러그인을 설치한다. Claude Code 또는 Codex 중 사용하는 호스트에 해당하는 명령만 실행한다.
