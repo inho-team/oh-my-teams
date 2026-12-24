@@ -50,22 +50,24 @@ flowchart TD
 
 Node 요구 버전과 정확한 의존성 버전은 [package.json](../package.json), 설치 해석 결과는 [package-lock.json](../package-lock.json)이 정본이다. 분석 문서에 별도의 버전 표를 계속 복제하지 않는다.
 
-## 3. 설치되는 열두 스킬
+## 3. 설치되는 진입점과 절차
+
+4.0.0부터 호스트에 보이는 스킬은 [omt-mode](../plugins/oh-my-teams/skills/omt-mode/SKILL.md), [omt-setup](../plugins/oh-my-teams/skills/omt-setup/SKILL.md), [omt-help](../plugins/oh-my-teams/skills/omt-help/SKILL.md) 세 개다. 3.x의 나머지 스킬은 `omt-mode`가 골라 읽는 내부 절차가 됐다. 아래 표는 각 문서의 책임이다.
 
 | 스킬 | 책임 | 호출·종료에서 구분할 사항 |
 |---|---|---|
-| [help](../plugins/oh-my-teams/skills/help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 기본 브랜치에서 구현을 시작할 때에는 `kickoff`를 사용한다. |
-| [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md) | 요청받은 여러 세션의 협업·지속 감독을 시작하거나 재개한다. | 기존 실행을 먼저 대조하며 Goal과 새 워크트리를 자동으로 늘리지 않는다. |
-| [consult](../plugins/oh-my-teams/skills/consult/SKILL.md) | advisor·lawyer·auditor 목적의 읽기 전용 검토를 요청한다. | 검토자의 원문과 실행 신원을 보존하고 사용자 질문은 소유 세션을 통해 처리한다. |
-| [status](../plugins/oh-my-teams/skills/status/SKILL.md) | Orca·Git·CI의 관측을 보고한다. | 관측 완전성과 작업 성공, 결과 전달과 정리는 각각 다른 상태다. |
-| [close](../plugins/oh-my-teams/skills/close/SKILL.md) | 수용 기준을 검증하고 허가된 전달·회수를 수행한다. | 최신 HEAD의 검사와 필요한 독립 검토, 전달 권한과 정확한 인스턴스를 확인한다. |
-| [disband](../plugins/oh-my-teams/skills/disband/SKILL.md) | 실패·취소 시 결과를 보존하고 재개 정보를 남긴다. | 종료 요청과 실제 종료를 구분하며 미전달 결과를 보존한다. |
-| [fluent-korean](../plugins/oh-my-teams/skills/fluent-korean/SKILL.md) | 한국어 문서와 보고의 의미·문장 완결성을 점검한다. | 코드·주석·프로젝트 관례의 커밋 문구는 적용 범위와 구분한다. |
-| [storyboard](../plugins/oh-my-teams/skills/storyboard/SKILL.md) | 명세부터 검수까지 지휘한다. | 사용자 확인 지점과 독립 검토를 맡는다. |
-| [screen-spec](../plugins/oh-my-teams/skills/screen-spec/SKILL.md) | 기획서를 화면 명세로 정리한다. | 원문과 미정 상태를 구분한다. |
-| [screen-board](../plugins/oh-my-teams/skills/screen-board/SKILL.md) | OMD 토큰으로 HTML 상태 보드를 만든다. | 누락된 컴포넌트 결정은 소유 세션에 올린다. |
-| [screen-prototype](../plugins/oh-my-teams/skills/screen-prototype/SKILL.md) | 승인된 보드의 상호작용을 구현한다. | 미정 동작은 빗금으로 표시한다. |
-| [screen-check](../plugins/oh-my-teams/skills/screen-check/SKILL.md) | 명세·보드·프로토타입을 대조한다. | 측정값과 미확인 범위를 남긴다. |
+| [help](../plugins/oh-my-teams/skills/omt-help/SKILL.md) | 스킬의 사용 시점을 안내한다. | 기본 브랜치에서 구현을 시작할 때에는 `kickoff`를 사용한다. |
+| [kickoff](../plugins/oh-my-teams/references/procedures/kickoff.md) | 요청받은 여러 세션의 협업·지속 감독을 시작하거나 재개한다. | 기존 실행을 먼저 대조하며 Goal과 새 워크트리를 자동으로 늘리지 않는다. |
+| [consult](../plugins/oh-my-teams/references/procedures/consult.md) | advisor·lawyer·auditor 목적의 읽기 전용 검토를 요청한다. | 검토자의 원문과 실행 신원을 보존하고 사용자 질문은 소유 세션을 통해 처리한다. |
+| [status](../plugins/oh-my-teams/references/procedures/status.md) | Orca·Git·CI의 관측을 보고한다. | 관측 완전성과 작업 성공, 결과 전달과 정리는 각각 다른 상태다. |
+| [close](../plugins/oh-my-teams/references/procedures/close.md) | 수용 기준을 검증하고 허가된 전달·회수를 수행한다. | 최신 HEAD의 검사와 필요한 독립 검토, 전달 권한과 정확한 인스턴스를 확인한다. |
+| [disband](../plugins/oh-my-teams/references/procedures/disband.md) | 실패·취소 시 결과를 보존하고 재개 정보를 남긴다. | 종료 요청과 실제 종료를 구분하며 미전달 결과를 보존한다. |
+| [fluent-korean](../plugins/oh-my-teams/references/fluent-korean/README.md) | 한국어 문서와 보고의 의미·문장 완결성을 점검한다. | 코드·주석·프로젝트 관례의 커밋 문구는 적용 범위와 구분한다. |
+| [storyboard](../plugins/oh-my-teams/references/procedures/storyboard.md) | 명세부터 검수까지 지휘한다. | 사용자 확인 지점과 독립 검토를 맡는다. |
+| [screen-spec](../plugins/oh-my-teams/references/procedures/screen-spec.md) | 기획서를 화면 명세로 정리한다. | 원문과 미정 상태를 구분한다. |
+| [screen-board](../plugins/oh-my-teams/references/procedures/screen-board.md) | OMD 토큰으로 HTML 상태 보드를 만든다. | 누락된 컴포넌트 결정은 소유 세션에 올린다. |
+| [screen-prototype](../plugins/oh-my-teams/references/procedures/screen-prototype.md) | 승인된 보드의 상호작용을 구현한다. | 미정 동작은 빗금으로 표시한다. |
+| [screen-check](../plugins/oh-my-teams/references/procedures/screen-check.md) | 명세·보드·프로토타입을 대조한다. | 측정값과 미확인 범위를 남긴다. |
 
 스킬 집합은 [plugin-validation.mjs](../scripts/core/plugin-validation.mjs)와 패키지 계약 테스트에 고정되어 있다. 새 스킬을 추가하는 변경은 파일 하나를 만드는 것으로 끝나지 않는다. 선택 설명, 공통 정책, 고정 집합과 설치 복사본의 자급성을 함께 검토해야 한다.
 
@@ -155,8 +157,8 @@ YAML 어댑터는 단일 YAML 1.2, 문자열 매핑 키, 유한한 숫자와 안
 |---|---|---|
 | 차용 | `doctor`의 고정 점검 ID, `pass`·`warn`·`fail` 판정, 진단과 수리의 분리 | [환경 진단](../plugins/oh-my-teams/references/diagnostics.md)에 Orca·Git·CI 항목과 `unknown` 판정을 더해 옮겼다. |
 | 차용 | 작은 팀, 겹치지 않는 역할, 짧은 주기와 검증 게이트로 목표 이탈을 막는 방식 | 주기 점검 대신 위임·통합·재개·범위 변경·완료 직전의 [목표 재대조](../plugins/oh-my-teams/references/task-workflow.md#목표를-다시-대조한다)로 옮겼다. |
-| 차용 | reviewer 에이전트의 심각도 분류와 검토 크기 제한, 품질 점검 문서의 정직성 항목 | [consult](../plugins/oh-my-teams/skills/consult/SKILL.md)에 기존 `severity` 값의 기준, 검토 분할과 auditor 점검 항목으로 옮겼다. |
-| 차용 | 공유 매니페스트와 잠금 파일은 통합 소유자만 편집하고, 작업 배정은 권한을 주지 않는다는 규칙 | [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md)의 자식 배정 단계에 추가했다. |
+| 차용 | reviewer 에이전트의 심각도 분류와 검토 크기 제한, 품질 점검 문서의 정직성 항목 | [consult](../plugins/oh-my-teams/references/procedures/consult.md)에 기존 `severity` 값의 기준, 검토 분할과 auditor 점검 항목으로 옮겼다. |
+| 차용 | 공유 매니페스트와 잠금 파일은 통합 소유자만 편집하고, 작업 배정은 권한을 주지 않는다는 규칙 | [kickoff](../plugins/oh-my-teams/references/procedures/kickoff.md)의 자식 배정 단계에 추가했다. |
 | 이미 있음 | 한 워크트리에 작성자 하나, 전달 대상을 실제로 조회한 뒤 완료 보고 | 기존 소유권 구조와 완료 근거 대조가 같은 규칙을 이미 담고 있어 추가하지 않았다. |
 | 차용하지 않음 | truth score와 자동 롤백, witness 서명, 훅 자동 실행과 프롬프트마다의 라우팅 주입, 학습 메모리 DB, swarm·합의 | 공개 문서가 구현되지 않았다고 밝히거나 감사에서 스텁으로 보고된 기능이 있으며, 실행 정본을 Orca에 두는 OMT 경계와 충돌한다. |
 | 차용하지 않음 | 모든 작업을 한 메시지로 처리하는 규칙, 작업 목록 최소 개수, 광범위한 사전 권한 허용, 자동 공동 작성자 표기 | 편집 전 확인과 사용자 허가의 경계를 약하게 만든다. |

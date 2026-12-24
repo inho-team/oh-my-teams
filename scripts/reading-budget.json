@@ -1,18 +1,19 @@
 {
   "unit": "unicode-code-points",
-  "scope": "SKILL.md plus the files it links directly inside the plugin",
+  "scope": "SKILL.md or a procedure plus the files it links directly inside the plugin",
   "skills": {
-    "close": 28102,
-    "consult": 25666,
-    "disband": 11026,
-    "fluent-korean": 3941,
-    "help": 13344,
-    "kickoff": 38723,
-    "status": 10793,
-    "storyboard": 22834,
-    "screen-spec": 4800,
-    "screen-board": 13100,
-    "screen-prototype": 6800,
-    "screen-check": 16500
+    "omt-help": 2266,
+    "omt-mode": 28140,
+    "omt-setup": 5722,
+    "procedures/close": 27840,
+    "procedures/consult": 25642,
+    "procedures/disband": 10860,
+    "procedures/kickoff": 38085,
+    "procedures/screen-board": 12664,
+    "procedures/screen-check": 15943,
+    "procedures/screen-prototype": 6422,
+    "procedures/screen-spec": 4570,
+    "procedures/status": 10631,
+    "procedures/storyboard": 21514
   }
 }

@@ -3,20 +3,7 @@ import path from "node:path";
 import { markdownFiles, pathProblem } from "./plugin-paths.mjs";
 import { checkLinks, checkManifests } from "./plugin-documents.mjs";
 
-const expected = [
-  "kickoff",
-  "consult",
-  "status",
-  "close",
-  "disband",
-  "help",
-  "fluent-korean",
-  "storyboard",
-  "screen-spec",
-  "screen-board",
-  "screen-prototype",
-  "screen-check",
-];
+const expected = ["omt-mode", "omt-setup", "omt-help"];
 const forbidden =
   /teams-org\.mjs|role-worktree-create|(?<!orca orchestration )worker-start|kickoff-claim|\.omt\/organization\.json/;
 

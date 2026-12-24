@@ -23,7 +23,7 @@ test("Codex cannot point to a missing skills directory", (t) => {
 
 test("an unterminated YAML description is rejected", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   fs.writeFileSync(
     file,
     fs
@@ -38,7 +38,7 @@ test("an unterminated YAML description is rejected", (t) => {
 test("missing reference-style Markdown destinations are rejected", (t) => {
   const plugin = fixture(t);
   fs.appendFileSync(
-    path.join(plugin, "skills/kickoff/SKILL.md"),
+    path.join(plugin, "skills/omt-mode/SKILL.md"),
     "\n[Required document][required]\n\n[required]: missing.md\n",
   );
   const report = validatePlugin(plugin);
@@ -55,7 +55,7 @@ test("both host manifests reject malformed metadata and skill entry points", asy
       ["missing version", { version: null }],
       ["wrong path type", { skills: 42 }],
       ["missing directory", { skills: "./absent/" }],
-      ["file instead of directory", { skills: "./skills/kickoff/SKILL.md" }],
+      ["file instead of directory", { skills: "./skills/omt-mode/SKILL.md" }],
       ["different scan directory", { skills: "./references/" }],
     ];
     if (host === "codex") cases.push(["missing skills", { skills: undefined }]);
@@ -134,10 +134,10 @@ test("Claude can declare the bundled skills using a path or an array", (t) => {
 
 test("quoted names and folded descriptions remain valid YAML metadata", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   fs.writeFileSync(
     file,
-    '\uFEFF---\r\nname: "kickoff"\r\ndescription: >-\r\n  First line\r\n  second line\r\n---\r\n# Kickoff\r\n',
+    '\uFEFF---\r\nname: "omt-mode"\r\ndescription: >-\r\n  First line\r\n  second line\r\n---\r\n# Kickoff\r\n',
   );
   assert.equal(validatePlugin(plugin).status, "passed");
 });
@@ -146,18 +146,18 @@ test("invalid YAML mappings and non-string descriptions are rejected", async (t)
   const cases = [
     [
       "duplicate keys",
-      "name: kickoff\ndescription: first\ndescription: second",
+      "name: omt-mode\ndescription: first\ndescription: second",
     ],
-    ["non-mapping header", "- kickoff\n- description"],
-    ["non-string description", "name: kickoff\ndescription: [one, two]"],
-    ["empty description", 'name: kickoff\ndescription: "  "'],
-    ["unknown YAML tag", "name: kickoff\ndescription: !unknown text"],
+    ["non-mapping header", "- omt-mode\n- description"],
+    ["non-string description", "name: omt-mode\ndescription: [one, two]"],
+    ["empty description", 'name: omt-mode\ndescription: "  "'],
+    ["unknown YAML tag", "name: omt-mode\ndescription: !unknown text"],
   ];
   for (const [label, header] of cases) {
     await t.test(label, (context) => {
       const plugin = fixture(context);
       fs.writeFileSync(
-        path.join(plugin, "skills/kickoff/SKILL.md"),
+        path.join(plugin, "skills/omt-mode/SKILL.md"),
         `---\n${header}\n---\n# Kickoff\n`,
       );
       assert.equal(validatePlugin(plugin).status, "failed");
@@ -177,7 +177,7 @@ test("Markdown references and percent-encoded destinations resolve inside the pl
 
 test("code examples, escaped brackets and frontmatter are not Markdown links", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   fs.writeFileSync(
     file,
     fs
@@ -200,7 +200,7 @@ test("reference definitions and encoded links cannot escape the plugin", async (
     await t.test(label, (context) => {
       const plugin = fixture(context);
       fs.appendFileSync(
-        path.join(plugin, "skills/kickoff/SKILL.md"),
+        path.join(plugin, "skills/omt-mode/SKILL.md"),
         `\n${contents}\n`,
       );
       const report = validatePlugin(plugin);
@@ -227,14 +227,15 @@ test("a missing plugin directory produces a failed report with its path", (t) =>
 
 test("a directory replacing SKILL.md is a reported validation failure", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   fs.unlinkSync(file);
   fs.mkdirSync(file);
   const report = validatePlugin(plugin);
   assert.equal(report.status, "failed");
   assert.ok(
     report.findings.some(
-      (item) => item.includes("kickoff") && item.includes("not a regular file"),
+      (item) =>
+        item.includes("omt-mode") && item.includes("not a regular file"),
     ),
   );
 });
@@ -275,7 +276,7 @@ test("a regular file cannot be used as the plugin root", (t) => {
 
 test("filesystem read errors report their code and the affected file", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   const files = createNodeFiles();
   const readText = (target) => {
     if (target === file) {
@@ -289,7 +290,7 @@ test("filesystem read errors report their code and the affected file", (t) => {
   };
   const report = validatePlugin(plugin, { files: { ...files, readText } });
   assert.equal(report.status, "failed");
-  assert.equal(report.skills, 12);
+  assert.equal(report.skills, 3);
   assert.ok(
     report.findings.some(
       (item) => item.includes(file) && item.includes("EACCES"),
@@ -299,7 +300,7 @@ test("filesystem read errors report their code and the affected file", (t) => {
 
 test("unexpected programming errors are not mislabeled as filesystem failures", (t) => {
   const plugin = fixture(t);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   const files = createNodeFiles();
   const unexpected = new TypeError("unexpected validation bug");
   const readText = (target) => {
@@ -319,7 +320,7 @@ test("filesystem diagnostics remain testable through an aliased temporary root",
   fs.mkdirSync(temporaryRoot);
   fs.symlinkSync(temporaryRoot, alias, "junction");
   const plugin = fixture(t, alias);
-  const file = path.join(plugin, "skills/kickoff/SKILL.md");
+  const file = path.join(plugin, "skills/omt-mode/SKILL.md");
   const files = createNodeFiles();
   const readText = (target) => {
     if (target === file) {

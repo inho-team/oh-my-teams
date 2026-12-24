@@ -39,7 +39,7 @@
 - 로드맵 하나를 브랜치 하나로 진행한다. 설치 문서나 검사를 바꾸는 작업은 `feat/`, 문서만 바꾸는 작업은 `docs/` 브랜치를 사용한다.
 - 설치 패키지의 내용이나 검사 범위를 바꾸는 로드맵은 `package.json`의 부 버전 또는 수 버전을 올린 뒤 `npm install`과 `npm run sync`를 실행한다. 평가 기록만 추가하는 작업에서는 버전을 올리지 않는다.
 - Phase를 마칠 때마다 `npm run format`, `npm run sync`, `npm run lint`, `npm test`와 `git diff --check`를 실행한다. 병합 전에는 최종 HEAD에 대응하는 Jenkins의 Linux와 macOS 결과를 확인한다.
-- 설치 문서의 한국어 문장은 [fluent-korean 스킬](../plugins/oh-my-teams/skills/fluent-korean/SKILL.md)을 적용해 작성한다.
+- 설치 문서의 한국어 문장은 [fluent-korean 스킬](../plugins/oh-my-teams/references/fluent-korean/README.md)을 적용해 작성한다.
 - 호스트 평가는 실제 Claude Code와 Codex를 실행하므로 비용이 발생한다. 실행 전에 사용자의 허가와 실행 범위를 확인하며, 실제 병합이나 세션 생성 같은 생명주기 동작은 평가에서 실행하지 않는다.
 - Ruflo의 문구를 그대로 옮기지 않는다. 분석 문서가 정리한 규칙의 의도를 OMT의 용어와 기존 규칙에 맞춰 다시 쓴다.
 
@@ -52,7 +52,7 @@ OMT의 검토자 규칙은 검토자가 하지 말아야 할 일을 정한다. �
 **방법**
 
 1. 분석 문서의 9.2절에 있는 다섯 규칙을 표로 정리한다. 대체 위임 금지, 범위를 줄이는 방향의 위임, 시작 전 규모 고지, 문서 안의 지시로 확장하지 않기, 결과와 무관한 성공 기록 금지다.
-2. 규칙마다 설치 문서에 이미 있는 관련 문장을 찾아 표에 적는다. 확인할 위치는 [consult](../plugins/oh-my-teams/skills/consult/SKILL.md), [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md), [세션 소유권 구조](../plugins/oh-my-teams/references/architecture.md)와 [작업 흐름](../plugins/oh-my-teams/references/task-workflow.md)이다. 예를 들어 `consult`에는 호스트가 서브에이전트를 제공하지 않으면 소유 세션이 직접 검토하되 독립 검토를 수행했다고 주장하지 않는다는 문장이 있다.
+2. 규칙마다 설치 문서에 이미 있는 관련 문장을 찾아 표에 적는다. 확인할 위치는 [consult](../plugins/oh-my-teams/references/procedures/consult.md), [kickoff](../plugins/oh-my-teams/references/procedures/kickoff.md), [세션 소유권 구조](../plugins/oh-my-teams/references/architecture.md)와 [작업 흐름](../plugins/oh-my-teams/references/task-workflow.md)이다. 예를 들어 `consult`에는 호스트가 서브에이전트를 제공하지 않으면 소유 세션이 직접 검토하되 독립 검토를 수행했다고 주장하지 않는다는 문장이 있다.
 3. 규칙마다 다음 가운데 하나로 분류한다. 이미 같은 내용이 있어 추가하지 않는다. 기존 문장을 보강한다. 새 문장을 추가한다.
 4. 기존 규칙과 충돌할 가능성을 확인한다. 대체 위임 금지는 "호스트가 서브에이전트를 제공하지 않으면 소유 세션이 직접 검토한다"는 문장과 함께 읽혀야 하므로, 직접 검토가 허용되는 경우와 필수 남은 일로 보고해야 하는 경우를 구분하는 조건을 정한다. 기준은 원래 요청의 `verification.independent_review` 값이다.
 
@@ -194,8 +194,8 @@ OMT의 검토자 규칙은 검토자가 하지 말아야 할 일을 정한다. �
 1. [작업 흐름](../plugins/oh-my-teams/references/task-workflow.md)의 완료 근거 표에서 로컬 검사 행을 보강한다. 검사 명령을 실제로 실행해 종료 코드를 확인했을 때에만 통과로 기록하며, 기대한 결과를 관찰한 결과 대신 적지 않는다는 내용이다.
 2. 같은 절에 종료 상태가 가려지는 명령에 관한 규칙을 추가한다. 파이프, `||`, `;`로 이어진 명령의 종료 코드는 개별 검사의 성공을 증명하지 않으므로, 검사마다 종료 코드를 확인할 수 있는 형태로 실행한다는 내용이다.
 3. 실행하지 않았거나 다시 실행하지 않은 검사에는 사유를 적는다는 기준을 추가한다. 검사 뒤에 소스를 고쳤다면 영향을 받는 검사를 다시 수행한다는 기존 규칙과 연결한다.
-4. [close](../plugins/oh-my-teams/skills/close/SKILL.md)의 첫 단계에 새 필드를 채우는 지시를 짧게 추가한다. 상세한 기준은 작업 흐름을 가리키게 해 스킬 본문의 분량을 늘리지 않는다.
-5. [disband](../plugins/oh-my-teams/skills/disband/SKILL.md)에 Phase 1의 5번에서 결정한 미커밋 변경의 기록 방법을 반영한다.
+4. [close](../plugins/oh-my-teams/references/procedures/close.md)의 첫 단계에 새 필드를 채우는 지시를 짧게 추가한다. 상세한 기준은 작업 흐름을 가리키게 해 스킬 본문의 분량을 늘리지 않는다.
+5. [disband](../plugins/oh-my-teams/references/procedures/disband.md)에 Phase 1의 5번에서 결정한 미커밋 변경의 기록 방법을 반영한다.
 6. 구조 검사가 근거의 존재와 진위를 인증하지 않는다는 기존 한계 문장을 유지한다. 새 필드도 소유 세션이 적는 값이므로 같은 한계가 적용된다.
 
 **완료 기준**

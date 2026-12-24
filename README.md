@@ -6,18 +6,11 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 | 스킬 | 동작 |
 |---|---|
-| `kickoff` | 기본 브랜치를 유지하면서 구현을 배정하거나 협업을 시작·재개한다. |
-| `consult` | advisor·lawyer·auditor 목적의 전문 서브에이전트에게 좁은 검토를 맡긴다. |
-| `status` | Orca 세션과 워크트리, Git 상태를 함께 확인한다. |
-| `close` | 결과를 검증·전달하고 안전한 자식 워크트리를 회수한다. |
-| `disband` | 실패하거나 취소된 작업의 복구 가능한 결과를 보존한다. |
-| `help` | 스킬의 사용 시점을 안내한다. |
-| `fluent-korean` | 한국어 문서와 보고서의 문체를 점검한다. |
-| `storyboard` | 기획서부터 화면 명세·HTML 보드·프로토타입·검수까지 단계와 확인 지점을 지휘한다. |
-| `screen-spec` | 기획서를 읽고 근거와 미정 항목을 포함한 화면 명세를 만든다. |
-| `screen-board` | DESIGN.md의 토큰으로 HTML 상태 보드를 만든다. |
-| `screen-prototype` | 승인한 보드와 명세를 바탕으로 정적 프로토타입을 만든다. |
-| `screen-check` | 명세와 보드, 프로토타입을 측정하고 대조한다. |
+| `omt-mode` | 업무를 시작·배정·검토·전달·중단한다. 기획서로 화면을 만들거나 한국어 문서를 다듬을 때도 사용한다. |
+| `omt-setup` | 실행 환경을 점검하고 업무별 에이전트·모델·추론 강도를 설정한다. |
+| `omt-help` | 사용법과 절차 목록, 이전 명령과의 대응을 안내한다. |
+
+`omt-mode`는 요청에 맞는 [절차](plugins/oh-my-teams/references/procedures/)와 [업무 유형 플레이북](plugins/oh-my-teams/references/work-methods/README.md)만 골라 읽는다.
 
 작업은 세 단계로 나눈다. 단계의 조건과 회신 경로는 [코디네이터와 브랜치 단계](plugins/oh-my-teams/references/architecture.md#코디네이터와-브랜치-단계)에 있다.
 
@@ -50,6 +43,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 3.14.0에서는 코디네이터가 받은 사용자 승인을 원문으로 전달하고, 하위 세션이 이를 인용하거나 거절하는 [기준](plugins/oh-my-teams/references/approval-relay.md)을 추가했다.
 
 3.15.0에서는 조사·버그 수정·기능·리팩터링·성능 개선의 [유형별 플레이북과 엔지니어링 판단 원칙](plugins/oh-my-teams/references/work-methods/README.md)을 추가하고, 독립 검토가 필요한 변경과 지적을 증명하는 기준을 정했다. 플레이북과 원칙은 MIT 라이선스인 [pstack](https://github.com/cursor/plugins/tree/main/pstack)을 번역하고 줄인 것이다.
+
+4.0.0은 비호환 변경이다. 스킬 12개를 `omt-mode`, `omt-setup`, `omt-help` 세 개로 줄였다. `help`는 `omt-help`가 대신하고, 나머지 스킬의 내용은 내부 절차로 옮겨 `omt-mode`가 불러온다. `/kickoff`나 `/storyboard`처럼 이전 이름으로 직접 호출할 수 없으므로, `omt-mode`에 원하는 일이나 이전 이름을 말한다. 대응표는 [omt-help](plugins/oh-my-teams/skills/omt-help/SKILL.md)에 있다.
 
 ## 설치
 

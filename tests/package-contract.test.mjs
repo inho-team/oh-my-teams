@@ -21,20 +21,7 @@ test("the public plugin has no mandatory role runtime or bundled provider", () =
     .readdirSync(path.join(plugin, "skills"))
     .filter((name) => !name.startsWith("."))
     .sort();
-  assert.deepEqual(skills, [
-    "close",
-    "consult",
-    "disband",
-    "fluent-korean",
-    "help",
-    "kickoff",
-    "screen-board",
-    "screen-check",
-    "screen-prototype",
-    "screen-spec",
-    "status",
-    "storyboard",
-  ]);
+  assert.deepEqual(skills, ["omt-help", "omt-mode", "omt-setup"]);
   const pkg = JSON.parse(read("package.json"));
   assert.deepEqual(Object.keys(pkg.dependencies ?? {}), []);
 });
@@ -71,7 +58,7 @@ test("each worktree keeps one accountable owner and specialist calls stay read-o
 
 test("the coordinator stays on the default branch and work splits at most twice", () => {
   const architecture = read("plugins/oh-my-teams/references/architecture.md");
-  const kickoff = read("plugins/oh-my-teams/skills/kickoff/SKILL.md");
+  const kickoff = read("plugins/oh-my-teams/references/procedures/kickoff.md");
   assert.match(architecture, /사용자는 코디네이터와만 대화한다/);
   assert.match(
     architecture,
@@ -92,8 +79,8 @@ test("relayed approvals carry the user's words and can be refused", () => {
   for (const file of [
     "references/architecture.md",
     "references/result-reporting.md",
-    "skills/kickoff/SKILL.md",
-    "skills/close/SKILL.md",
+    "references/procedures/kickoff.md",
+    "references/procedures/close.md",
   ])
     assert.match(read(`plugins/oh-my-teams/${file}`), /approval-relay\.md/);
 });
@@ -111,16 +98,30 @@ test("every work type has a playbook that names its evidence and principles", ()
   }
   for (const skill of ["kickoff", "close"])
     assert.ok(
-      read(`plugins/oh-my-teams/skills/${skill}/SKILL.md`).includes(
-        "references/work-methods/README.md",
+      read(`plugins/oh-my-teams/references/procedures/${skill}.md`).includes(
+        "](../work-methods/README.md)",
       ),
     );
+});
+test("the main skill reaches every procedure and procedures are not host skills", () => {
+  const mode = read("plugins/oh-my-teams/skills/omt-mode/SKILL.md");
+  const procedures = fs.readdirSync(
+    path.join(plugin, "references", "procedures"),
+  );
+  assert.equal(procedures.length, 10);
+  for (const name of procedures) {
+    assert.ok(mode.includes(`references/procedures/${name})`), name);
+    assert.doesNotMatch(
+      read(`plugins/oh-my-teams/references/procedures/${name}`),
+      /^---/,
+    );
+  }
 });
 test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {
     status: "passed",
-    skills: 12,
+    skills: 3,
     findings: [],
   });
 });
@@ -132,7 +133,7 @@ test("validation rejects links to existing files outside the plugin", (t) => {
     "Repository-only document\n",
   );
   fs.appendFileSync(
-    path.join(installed, "skills/kickoff/SKILL.md"),
+    path.join(installed, "skills/omt-mode/SKILL.md"),
     "\n[External file](../../../outside.md)\n",
   );
   const report = validatePlugin(installed);
@@ -182,7 +183,7 @@ test("validation rejects links through directories outside the plugin", (t) => {
 
 test("Windows line endings preserve valid skill metadata", (t) => {
   const installed = pluginFixture(t);
-  const skill = path.join(installed, "skills/kickoff/SKILL.md");
+  const skill = path.join(installed, "skills/omt-mode/SKILL.md");
   const source = fs.readFileSync(skill, "utf8").replaceAll("\r\n", "\n");
   fs.writeFileSync(skill, source.replaceAll("\n", "\r\n"));
   assert.equal(validatePlugin(installed).status, "passed");
