@@ -69,6 +69,21 @@ test("each worktree keeps one accountable owner and specialist calls stay read-o
   );
 });
 
+test("the coordinator stays on the default branch and work splits at most twice", () => {
+  const architecture = read("plugins/oh-my-teams/references/architecture.md");
+  const kickoff = read("plugins/oh-my-teams/skills/kickoff/SKILL.md");
+  assert.match(architecture, /사용자는 코디네이터와만 대화한다/);
+  assert.match(
+    architecture,
+    /코디네이터의 워크트리에서는 다른 브랜치를 체크아웃하지 않는다/,
+  );
+  assert.match(architecture, /2차 브랜치에서는 하위 브랜치를 열지 않는다/);
+  assert.match(
+    architecture,
+    /기본 브랜치에 병합하려면 사용자의 허가가 필요하다/,
+  );
+  assert.match(kickoff, /architecture\.md#코디네이터와-브랜치-단계/);
+});
 test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {
