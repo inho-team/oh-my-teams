@@ -28,7 +28,7 @@ description: 소유 세션이 작업에 맞는 워크트리와 에이전트를 �
 
 ## 진행과 종료
 
-목표와 범위를 정한 뒤 작업 요청 본문은 [YAML 문서 규칙](../../references/documents/protocol.yaml)과 그 문서에서 연결하는 JSON Schema의 `task_request`로 작성한다. [검증 조건을 포함한 작업 예제](../../references/documents/verified-task.example.yaml)의 가상 값을 실제 값으로 바꾼다. 원래 수용 기준·필수 검사·전달 범위와 사용자 허가 근거를 보존하고, 필요한 CI·독립 검토·전달 증거를 `verification`에 기록한다. 사용자가 정리를 완료 조건으로 요구했거나 부모가 병합을 허가받았고 회수할 kickoff 자식이 있으면 부모의 작업 요청에 `cleanup_required: true`를 기록한다. 병합 허가를 나중에 받으면 병합 전에 부모 요청의 전달 방식과 정리 조건을 갱신한다. 자식의 로컬 제출 요청에는 부모의 회수 의무를 넣지 않는다. 이 문서는 요청이며 Orca의 실행 상태를 복제한 등록부가 아니다. 사용자에게 문서로 보여줄 때는 검증한 같은 데이터에서 HTML을 생성한다.
+목표와 범위를 정한 뒤 작업 요청 본문은 [`task_request` 카드](../../references/documents/cards/task-request.md)와 [공통 규칙](../../references/documents/cards/common.md)에 따라 YAML로 작성한다. [검증 조건을 포함한 작업 예제](../../references/documents/verified-task.example.yaml)의 가상 값을 실제 값으로 바꾼다. 원래 수용 기준·필수 검사·전달 범위와 사용자 허가 근거를 보존하고, 필요한 CI·독립 검토·전달 증거를 `verification`에 기록한다. 사용자가 정리를 완료 조건으로 요구했거나 부모가 병합을 허가받았고 회수할 kickoff 자식이 있으면 부모의 작업 요청에 `cleanup_required: true`를 기록한다. 병합 허가를 나중에 받으면 병합 전에 부모 요청의 전달 방식과 정리 조건을 갱신한다. 자식의 로컬 제출 요청에는 부모의 회수 의무를 넣지 않는다. 이 문서는 요청이며 Orca의 실행 상태를 복제한 등록부가 아니다. 사용자에게 문서로 보여줄 때는 검증한 같은 데이터에서 HTML을 생성한다.
 
 현재 워크트리에서 실행한 워커도 배정받은 파일을 편집할 수 있다. 소유 세션은 해당 변경이나 자식 워크트리에서 받은 커밋과 검사 결과를 확인한 뒤 통합한다. 재개할 때는 Orca의 세션과 워크트리 상태, Git HEAD를 확인하고 중복 배정을 피한다.
 
