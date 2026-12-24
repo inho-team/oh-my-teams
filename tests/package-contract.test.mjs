@@ -117,25 +117,37 @@ test("the main skill reaches every procedure and procedures are not host skills"
     );
   }
 });
-test("every task in the saved model settings maps to a resolver task", () => {
+test("saved model settings reach the resolver as written", () => {
   const setup = read("plugins/oh-my-teams/skills/omt-setup/SKILL.md");
+  const models = read("plugins/oh-my-teams/references/worker-models/README.md");
   const tasks = [...setup.matchAll(/^([a-z]+): </gm)].map(([, name]) => name);
   assert.deepEqual(tasks, ["planning", "implementation", "routine", "review"]);
-  const catalog = JSON.stringify({ ok: true, result: { models: [] } });
-  for (const name of tasks) {
-    const task = name === "review" ? "routine" : name;
+  assert.match(models, /`review` 줄은[^\n]*`--task routine`/);
+  assert.doesNotMatch(setup + models, /`default`/);
+  const input = JSON.stringify({
+    ok: true,
+    result: {
+      agent: "codex",
+      models: [
+        {
+          id: "saved-model",
+          efforts: [{ value: "medium" }, { value: "high" }],
+        },
+      ],
+    },
+  });
+  const args = ["--model", "saved-model", "--effort", "high"];
+  for (const task of ["planning", "implementation", "routine"]) {
     const result = spawnSync(
       process.execPath,
       [
         path.join(plugin, "references/worker-models/resolve.mjs"),
-        "--agent",
-        "codex",
-        "--task",
-        task,
+        ...["--agent", "codex", "--task", task, ...args],
       ],
-      { encoding: "utf8", input: catalog },
+      { encoding: "utf8", input },
     );
-    assert.equal(result.status, 0, `${name}: ${result.stderr}`);
+    assert.equal(result.status, 0, `${task}: ${result.stderr}`);
+    assert.deepEqual(JSON.parse(result.stdout).args, args);
   }
 });
 test("an isolated installation has all documents needed by its skills", (t) => {
