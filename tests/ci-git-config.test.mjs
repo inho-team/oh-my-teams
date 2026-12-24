@@ -1,4 +1,4 @@
-/** Verifies the Jenkins Git override against a temporary global configuration. */
+/** Verifies that repository attributes keep LF checkouts when Git prefers CRLF. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -9,33 +9,15 @@ import { temporaryDirectory } from "./helpers/plugin-fixture.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("Jenkins overrides Git only in the build process without changing global files", (t) => {
-  const temporary = temporaryDirectory(t);
-  const globalFile = path.join(temporary, "global.gitconfig");
-  const original = "[core]\n\tautocrlf = true\n";
-  fs.writeFileSync(globalFile, original);
-  const pipeline = fs.readFileSync(path.join(root, "Jenkinsfile"), "utf8");
-  assert.doesNotMatch(pipeline, /git\s+config\s+--global/);
-  const overrides = Object.fromEntries(
-    [
-      ...pipeline.matchAll(
-        /(GIT_CONFIG_(?:COUNT|KEY_\d+|VALUE_\d+))\s*=\s*"([^"]+)"/g,
-      ),
-    ].map((match) => [match[1], match[2]]),
-  );
-  const baseline = {
-    ...process.env,
-    GIT_CONFIG_GLOBAL: globalFile,
-    GIT_CONFIG_NOSYSTEM: "1",
-    GIT_CONFIG_COUNT: "0",
-  };
-  delete baseline.GIT_CONFIG;
-  delete baseline.GIT_DIR;
-  delete baseline.GIT_WORK_TREE;
-  delete baseline.GIT_CONFIG_PARAMETERS;
-  function readValue(env) {
-    const result = spawnSync("git", ["config", "--get", "core.autocrlf"], {
-      cwd: temporary,
+test("repository attributes keep text files LF when Git is set to autocrlf", (t) => {
+  const repository = temporaryDirectory(t);
+  const env = { ...process.env, GIT_CONFIG_NOSYSTEM: "1" };
+  env.GIT_CONFIG_GLOBAL = path.join(repository, "absent.gitconfig");
+  for (const name of ["GIT_CONFIG", "GIT_DIR", "GIT_WORK_TREE"])
+    delete env[name];
+  function git(...args) {
+    const result = spawnSync("git", ["-c", "core.autocrlf=true", ...args], {
+      cwd: repository,
       env,
       encoding: "utf8",
       timeout: 10000,
@@ -43,10 +25,34 @@ test("Jenkins overrides Git only in the build process without changing global fi
     });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    return result.stdout.trim();
   }
-  assert.equal(readValue(baseline), "true");
-  assert.equal(readValue({ ...baseline, ...overrides }), "false");
-  assert.equal(readValue(baseline), "true");
-  assert.equal(fs.readFileSync(globalFile, "utf8"), original);
+  fs.copyFileSync(
+    path.join(root, ".gitattributes"),
+    path.join(repository, ".gitattributes"),
+  );
+  const files = [
+    "a.yaml",
+    "a.yml",
+    "a.mjs",
+    "a.js",
+    "a.md",
+    "a.json",
+    "LICENSE",
+  ];
+  for (const file of files)
+    fs.writeFileSync(path.join(repository, file), "first\nsecond\n");
+  const binary = Buffer.from([0, 13, 10, 0, 10]);
+  fs.writeFileSync(path.join(repository, "image.png"), binary);
+  git("init", "--quiet");
+  git("add", ".");
+  for (const file of [...files, "image.png"])
+    fs.rmSync(path.join(repository, file));
+  git("checkout-index", "--all", "--force");
+  for (const file of files)
+    assert.equal(
+      fs.readFileSync(path.join(repository, file), "utf8"),
+      "first\nsecond\n",
+      file,
+    );
+  assert.deepEqual(fs.readFileSync(path.join(repository, "image.png")), binary);
 });
