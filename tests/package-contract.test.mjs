@@ -84,6 +84,19 @@ test("the coordinator stays on the default branch and work splits at most twice"
   );
   assert.match(kickoff, /architecture\.md#코디네이터와-브랜치-단계/);
 });
+test("relayed approvals carry the user's words and can be refused", () => {
+  const relay = read("plugins/oh-my-teams/references/approval-relay.md");
+  assert.match(relay, /사용자의 말을 고치지 않고 그대로 옮긴다/);
+  assert.match(relay, /사용자에게 직접 승인을 요청하지 않는다/);
+  assert.match(relay, /호스트의 권한 확인을 대신하지 않는다/);
+  for (const file of [
+    "references/architecture.md",
+    "references/result-reporting.md",
+    "skills/kickoff/SKILL.md",
+    "skills/close/SKILL.md",
+  ])
+    assert.match(read(`plugins/oh-my-teams/${file}`), /approval-relay\.md/);
+});
 test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {
