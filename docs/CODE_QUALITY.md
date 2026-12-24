@@ -14,11 +14,11 @@ CI 상태 구분, 재개와 삭제 응답 단절에 대한 지침 검토에는 [
 
 로컬 Markdown 링크의 조각 식별자는 대상 문서의 제목과 HTML 앵커에도 존재해야 한다. 제목은 [github-slugger](https://github.com/Flet/github-slugger)의 GitHub 규칙을 사용하며 한글·중복 제목·인라인 서식을 처리한다. 명시적인 HTML `id`와 `a`의 `name`은 [parse5](https://github.com/inikulin/parse5)로 읽는다. 코드 예제의 가짜 제목이나 HTML은 앵커로 세지 않는다. 파일 경로와 조각은 각각 URL 디코딩하며, 외부 URL과 Markdown 이외 파일의 조각은 검사하지 않는다. 정의되지 않은 참조형 문구는 Markdown 파서가 일반 텍스트로 취급하므로 링크 오류로 추정하지 않는다.
 
-활성 `.mjs` 파일은 모듈 JSDoc을 작성하고 공개 export에는 인접 JSDoc을 붙인다. 공개 함수는 인자의 `@param`과 반환값의 `@returns`를 작성한다. `npm run quality`가 이 규칙과 실행문 180자 제한, core·어댑터·진입점의 의존성 방향과 순환 참조를 검사한다. 포맷은 Prettier가 결정한다. 새 클론에서는 `npm ci`를 실행한 뒤 `npm run format`, `npm run sync`, `npm run lint`, `npm test`를 차례로 실행한다. Jenkins의 정확한 실행 범위는 아래 표를 따른다.
+활성 `.mjs` 파일은 모듈 JSDoc을 작성하고 공개 export에는 인접 JSDoc을 붙인다. 공개 함수는 인자의 `@param`과 반환값의 `@returns`를 작성한다. `npm run quality`가 이 규칙과 실행문 180자 제한, core·어댑터·진입점의 의존성 방향과 순환 참조를 검사한다. 포맷은 Prettier가 결정한다. 새 클론에서는 `npm ci`를 실행한 뒤 `npm run format`, `npm run sync`, `npm run lint`, `npm test`를 차례로 실행한다. CI의 정확한 실행 범위는 아래 표를 따른다.
 
 설치된 티켓 CLI에는 Git 실행, 파일 시스템 접근과 SQLite에 필요한 Node 내장 모듈 import를 허용한다. 이 CLI에서 저장소 개발 모듈과 외부 패키지를 import하면 소스 검사가 실패한다.
 
-Jenkins의 macOS checkout에는 [Git의 프로세스별 설정](https://git-scm.com/docs/git-config#ENVIRONMENT)을 사용하며 전역 설정 파일을 변경하지 않는다. 회귀 검사는 Jenkins에 선언한 환경 옵션을 실제 Git 프로세스에 적용해 값이 덮어써지는지, 빌드 밖의 값과 임시 전역 설정 파일은 그대로인지 확인한다.
+저장소의 텍스트 파일은 `.gitattributes`에 따라 모든 운영체제에서 LF로 체크아웃한다. 회귀 검사는 `core.autocrlf=true`인 임시 저장소에서 텍스트 파일이 LF로 유지되고 바이너리 파일이 바뀌지 않는지 확인한다. 기존 체크아웃에 남은 CRLF 파일은 자동으로 바뀌지 않으므로 해당 파일을 다시 체크아웃해야 한다.
 
 검증하지 않은 Orca 세션이나 워크트리를 종료됐다고 가정하지 않는다. 삭제 전에 정확한 Orca ID, 소유 세션의 종료, Git 상태와 결과 전달을 다시 확인한다. 이 규칙의 정본은 [설치되는 세션 소유권 구조](../plugins/oh-my-teams/references/architecture.md)다.
 
@@ -37,8 +37,8 @@ Jenkins의 macOS checkout에는 [Git의 프로세스별 설정](https://git-scm.
 | 내부 문서 검사 | 여섯 종류의 제한된 YAML과 JSON Schema, 검토·작업 요청과 결과의 대응, 관측·검토·완료·중단·전달·정리의 의미 규칙을 검사한다. 새 요청의 `verification`에 따라 최종 소스 SHA·필수 CI 이름·브랜치·독립 검토·전달 관측 기록도 대조한다. `npm test`에서 여덟 설치 예제와 CLI·HTML 회귀 검사를 실행한다. | 실제 근거의 존재와 실행 식별자의 진위, 사용자 권한이나 호스트의 지침 준수는 증명하지 않는다. 원래 요청에 누락된 필수 CI를 자동 발견하거나 외부 전달 대상을 조회하지 않는다. YAML 안의 임의 경로를 일반 링크로 탐색하지 않는다. |
 | `cards:check` | 설치된 문서 카드가 스키마와 사용 규칙에서 생성한 결과와 같은지 확인한다. 누락된 카드, 손으로 수정한 카드와 생성 대상이 아닌 파일을 보고한다. 회귀 검사는 각 종류의 모든 필드·생략 가능 여부·허용 값이 카드에 있는지 확인한다. | 카드만 읽은 모델이 유효한 문서를 작성하는지는 검사하지 않는다. 코드에만 있는 의미 규칙은 `protocol.yaml`에 적혀 있지 않으면 카드에 나타나지 않는다. |
 | `sync:check` | 빌드 메타데이터 없는 엄격한 SemVer 정본, 세 매니페스트의 버전 일치, Codex 기본 버전과 14자리 UTC 달력 날짜를 확인한다. 윤년과 연도·시·분·초 범위도 검사한다. | 빌드의 출처나 실제 생성 시각은 증명하지 않는다. |
-| `test` | 설치 복사본, 입력 오류, 포트 실패 주입, 동기화 복구, 실제 자식 프로세스 중단 후 재실행, 소스 규칙과 CI Git 설정을 검증한다. | 전원 장애, 실제 호스트 설치, 모델 행동, Orca 재개·회수와 Colima 실행은 자동 검증하지 않는다. |
-| `verify` · Jenkins Linux·macOS | 로컬과 CI 모두 `lint` 뒤 `test`를 실행한다. CI는 먼저 `npm ci`를 실행한다. `lint`에 `quality`, `format:check`, `sync:check`, `cards:check`가 포함된다. | 로컬 Windows 결과로 두 CI 단계의 성공을 대신할 수 없다. |
+| `test` | 설치 복사본, 입력 오류, 포트 실패 주입, 동기화 복구, 실제 자식 프로세스 중단 후 재실행, 소스 규칙과 줄바꿈 규칙을 검증한다. | 전원 장애, 실제 호스트 설치, 모델 행동, Orca 재개·회수는 자동 검증하지 않는다. |
+| `verify` · GitHub Actions | 로컬과 CI 모두 `lint` 뒤 `test`를 실행한다. CI는 먼저 `npm ci`를 실행한다. `lint`에 `quality`, `format:check`, `sync:check`, `cards:check`가 포함된다. | 로컬 결과로 CI의 성공을 대신할 수 없다. Windows 검사는 실행하지만 병합의 필수 검사는 아니다. |
 
 `passed`는 수행한 검사에서 진단이 없었다는 뜻이다. 호스트의 전체 스키마, 모든 배포 파일의 안전성이나 에이전트의 정상 동작을 보장한다는 뜻이 아니다. 설치 경계의 `realpath` 검사는 검사 시점의 경로를 확인하며, 이후 다른 프로세스가 경로를 바꾸는 상황까지 격리하지 않는다.
 
