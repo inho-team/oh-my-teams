@@ -13,6 +13,10 @@
 | [설치되는 작업 흐름](../plugins/oh-my-teams/references/task-workflow.md) | 요청 구성, 수행 방식 선택, 검토 요청과 완료 근거 대조를 확인한다. |
 | [작업 흐름 평가](../evals/TASK_WORKFLOW.md) | 새 자동 검증 계약과 아직 실행하지 않은 호스트 행동 평가를 구분한다. |
 | [storyboard 도입 기획안](STORYBOARD_TO_SCREEN_PLAN.md) | 화면 명세·HTML 보드·프로토타입·검수의 설계와 완료 기준을 확인한다. |
+| [Ruflo 상세 분석과 OMT 개선 방향](RUFLO_ANALYSIS.md) | 외부 오케스트레이션 도구의 구조·절차·운영 결과와, 그 분석에서 도출한 개선 방향의 근거를 확인한다. |
+| [Ruflo 분석에 따른 개선 로드맵](RUFLO_ADOPTION_ROADMAP.md) | 위 개선 방향을 로드맵과 Phase로 나눈 계획과 완료 기준을 확인한다. 계획이며 실행 권한의 근거가 아니다. |
+| [토큰 사용과 업무 처리의 병목 분석](TOKEN_AND_WORKFLOW_ANALYSIS.md) | 스킬이 읽는 분량과 업무 처리의 병목을 측정한 3.4.0 기준의 분석을 확인한다. |
+| [토큰 최적화와 업무 처리 개선 로드맵](TOKEN_OPTIMIZATION_ROADMAP.md) | 위 분석에서 도출한 계획과 현재 진행 상태를 확인한다. 계획이며 실행 권한의 근거가 아니다. |
 | [구조 안내](ARCHITECTURE.md) | 제품·개발 도구·외부 호스트의 경계와 처리 흐름을 확인한다. |
 | [개발 도구와 공통 예제](DEVELOPMENT.md) | 모듈 책임과 포트, 공개 API, 변경·검증 절차를 확인한다. |
 | [코드와 스킬 검증](CODE_QUALITY.md) | 자동 검사가 보장하는 범위와 놓치는 범위를 확인한다. |
