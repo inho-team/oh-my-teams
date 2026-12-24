@@ -58,7 +58,7 @@ npm run sync:check
 | 완료 근거와 원래 작업의 검증 조건을 대조한다. | [task-verification](../scripts/core/task-verification.mjs)과 [작업 흐름](../plugins/oh-my-teams/references/task-workflow.md)을 읽는다. | [검증 조건 테스트](../tests/task-verification.test.mjs)와 [호스트 평가 기준](../evals/TASK_WORKFLOW.md)을 확인한다. |
 | YAML 파싱·변환 CLI·출력 문제가 발생한다. | [documents 진입점](../scripts/documents.mjs)과 [문서 어댑터](../scripts/adapters/omt-documents.mjs)를 읽는다. | 파일·표준 입력·기존 출력 보존과 요청 대응의 CLI 테스트를 확인한다. |
 | 공유 티켓 DB 또는 CLI를 수정한다. | [티켓 CLI](../plugins/oh-my-teams/bin/tickets.mjs)와 [사용법](../plugins/oh-my-teams/references/tickets.md)을 읽는다. | [티켓 통합 테스트](../tests/tickets.test.mjs)에서 복사한 플러그인과 두 Git 워크트리의 DB 공유를 확인한다. |
-| Linux·macOS CI가 실패한다. | [Jenkinsfile](../Jenkinsfile), [.ci](../.ci/), [CI 설명](DEVELOPMENT.md#자동-품질-검사와-ci)을 읽고 실제 실패 로그를 확인한다. | [Git 환경 변수 검사](../tests/ci-git-config.test.mjs)를 확인한다. 환경 실패와 코드 실패, 건너뛴 단계를 구분한다. |
+| CI가 실패한다. | [워크플로](../.github/workflows/ci.yml)와 [CI 설명](DEVELOPMENT.md#자동-품질-검사와-ci)을 읽고 실제 실패 로그를 확인한다. | [줄바꿈 검사](../tests/ci-git-config.test.mjs)를 확인한다. 환경 실패와 코드 실패, 건너뛴 단계를 구분한다. |
 
 ## 구현할 때 유지할 계약
 
@@ -111,7 +111,7 @@ HTML 출력 경로는 저장소 밖 OS 임시 디렉터리에서 아직 없는 �
 
 설치 정책·배포 파일·공개 동작을 바꾸면 `AGENTS.md`의 호환성 규칙에 맞춰 정본 버전부터 정한다. 버전 변경 후 `npm install`, `npm run sync`를 실행한다. 저장소 분석 문서만 수정하고 설치 내용이나 공개 계약을 바꾸지 않는 작업은 불필요한 릴리스를 만들지 않는다. 유효한 기존 Codex 날짜는 보존되므로 sync 이후 날짜가 그대로라는 이유만으로 오류로 판단하지 않는다.
 
-병합을 수행할 때에는 그 작업의 허가, 대상 브랜치와 포함 커밋을 확인하고 최종 HEAD에 대응하는 Jenkins Linux·macOS 결과를 확보한다. CI 목록이 비어 있으면 미등록 여부와 실행 경로를 조사한다. 이미 빌드 ID가 있으면 같은 빌드를 확인하고, 관측 실패를 이유로 중복 실행하지 않는다. 로컬 단위 테스트와 과거 CI 결과로 최신 검사의 성공을 대신하지 않는다.
+병합을 수행할 때에는 그 작업의 허가, 대상 브랜치와 포함 커밋을 확인하고 최종 HEAD에 대응하는 GitHub Actions의 Linux·macOS 결과를 확보한다. CI 목록이 비어 있으면 미등록 여부와 실행 경로를 조사한다. 이미 빌드 ID가 있으면 같은 빌드를 확인하고, 관측 실패를 이유로 중복 실행하지 않는다. 로컬 단위 테스트와 과거 CI 결과로 최신 검사의 성공을 대신하지 않는다.
 
 사용자에게 작업 결과를 전달할 때에는 변경한 파일·이유, 실제 수행한 검사와 결과, 수행하지 못한 검사, 남은 변경과 전달 위치를 구분한다. 새 요청의 `verification`으로 필수 CI·독립 검토·전달 관측 기록을 정한다. 검증기는 기록된 소스 SHA와 전달 방식·대상을 대조하지만, `delivery.reference`의 실제 대상과 근거의 진위는 소유 세션이 Git·PR·CI에서 확인한다. 문서 양식의 허가 문자열도 실제 사용자 허가를 증명하지 않는다.
 
