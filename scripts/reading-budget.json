@@ -3,7 +3,7 @@
   "scope": "SKILL.md or a procedure plus the files it links directly inside the plugin",
   "skills": {
     "omt-help": 2266,
-    "omt-mode": 28140,
+    "omt-mode": 28267,
     "omt-setup": 5961,
     "procedures/close": 27840,
     "procedures/consult": 25752,
