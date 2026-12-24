@@ -118,9 +118,7 @@ YAML 어댑터는 단일 YAML 1.2, 문자열 매핑 키, 유한한 숫자와 안
 
 로컬 `verify`는 `lint` 뒤 `test`를 실행한다. `lint`는 소스·플러그인·저장소 문서 품질 검사, 포맷 검사, 버전 동기화 검사를 순서대로 실행한다. 테스트는 Node 내장 실행기를 사용하고 `tests/*.test.mjs`, `examples/*.test.mjs`를 포함한다. 기본 명령은 실제 에이전트나 Orca의 생명주기를 실행하지 않는다.
 
-[Jenkinsfile](../Jenkinsfile)은 Linux와 macOS의 Node 22.23.2 검사를 순서대로 정의한다. Linux는 macmini의 OMT 전용 Colima에서 컨테이너를 실행한다. 체크아웃을 tar로 전달하여 호스트의 심볼릭 링크 마운트에 의존하지 않으며, macOS 확장 속성과 AppleDouble 메타데이터를 제외한다. macOS checkout은 빌드 프로세스의 Git 환경 변수로 줄바꿈을 제어한다. 두 단계 모두 의존성을 복원하고 `verify`를 실행한다. 이 파이프라인에는 제품 서비스 배포 단계가 없다.
-
-Colima 프로필은 브랜치 사이에 공유된다. `disableConcurrentBuilds()`만으로 다른 브랜치까지 직렬화된다고 가정할 수 없다. 실제 실행 슬롯과 에이전트 상태는 서버 조회가 필요하며 저장소 설정만으로 확인할 수 없다. 이번 분석에서 CI 서버 설정은 변경하지 않았다.
+2026-12-24에 CI를 Jenkins에서 GitHub Actions로 옮겼다. [워크플로](../.github/workflows/ci.yml)는 Linux, macOS, Windows의 Node 22에서 의존성을 복원하고 `verify`를 실행한다. 이 워크플로에는 제품 서비스 배포 단계가 없다. 아래 표와 과거 문서에 기록된 Jenkins 결과는 당시의 근거로 보존한다. 자세한 구성은 [CI 설명](DEVELOPMENT.md#자동-품질-검사와-ci)에 있다.
 
 | 증거 | 이번에 확인한 내용 | 해석의 한계 |
 |---|---|---|
@@ -131,7 +129,7 @@ Colima 프로필은 브랜치 사이에 공유된다. `disableConcurrentBuilds()
 | 저장된 호스트 평가 | [판단 평가](../evals/README.md)와 [실제 연동 기록](../evals/LIVE_INTEGRATION.md)에 당시 환경·정책 해시·차이가 남아 있다. | 2026-10-15의 특정 버전·환경 결과다. 현재 3.3.0과 모든 호스트의 성공으로 일반화하지 않는다. |
 | 후속 호스트 작업 | [todo 목록](todo/README.md)에 macOS·Linux 실제 호스트, 실제 전송 단절과 전원 장애 실험이 분리돼 있다. | 저장소에 완료 근거가 연결되지 않은 항목이다. 이번 분석에서 실행하지 않았다. |
 
-새 검증 조건의 계약은 [회귀 검사](../tests/task-verification.test.mjs)로 확인한다. 실제 호스트의 Goal 재개·세션 연결 행동을 확인한 결과는 아니며, 병합할 때에는 최종 커밋의 Jenkins Linux·macOS 검사를 확인해야 한다. 새 호스트 평가와 개선 효과 지표는 [작업 흐름 평가](../evals/TASK_WORKFLOW.md)에 분리했다.
+새 검증 조건의 계약은 [회귀 검사](../tests/task-verification.test.mjs)로 확인한다. 실제 호스트의 Goal 재개·세션 연결 행동을 확인한 결과는 아니며, 병합할 때에는 최종 커밋의 GitHub Actions Linux·macOS 검사를 확인해야 한다. 새 호스트 평가와 개선 효과 지표는 [작업 흐름 평가](../evals/TASK_WORKFLOW.md)에 분리했다.
 
 ## 8. 현재의 한계와 개선 우선순위
 

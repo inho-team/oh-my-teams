@@ -1,6 +1,6 @@
 # Linux 실제 호스트 연동 검증
 
-상태는 미착수다. Jenkins의 Linux 컨테이너는 개발 도구를 검사하며 실제 Linux 호스트의 Claude·Codex·Orca 연동을 검증하지 않는다. 해당 Orca에 접근할 수 있는 Linux 소유 세션이 인수한다.
+상태는 미착수다. CI의 Linux 검사는 개발 도구를 검사하며 실제 Linux 호스트의 Claude·Codex·Orca 연동을 검증하지 않는다. 해당 Orca에 접근할 수 있는 Linux 소유 세션이 인수한다.
 
 ## 준비와 실행
 
