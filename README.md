@@ -49,6 +49,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 3.14.0에서는 코디네이터가 받은 사용자 승인을 원문으로 전달하고, 하위 세션이 이를 인용하거나 거절하는 [기준](plugins/oh-my-teams/references/approval-relay.md)을 추가했다.
 
+3.15.0에서는 조사·버그 수정·기능·리팩터링·성능 개선의 [유형별 플레이북과 엔지니어링 판단 원칙](plugins/oh-my-teams/references/work-methods/README.md)을 추가하고, 독립 검토가 필요한 변경과 지적을 증명하는 기준을 정했다. 플레이북과 원칙은 MIT 라이선스인 [pstack](https://github.com/cursor/plugins/tree/main/pstack)을 번역하고 줄인 것이다.
+
 ## 설치
 
 이 저장소를 로컬 마켓플레이스로 추가하고 플러그인을 설치한다. Claude Code 또는 Codex 중 사용하는 호스트에 해당하는 명령만 실행한다.

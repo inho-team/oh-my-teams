@@ -97,6 +97,25 @@ test("relayed approvals carry the user's words and can be refused", () => {
   ])
     assert.match(read(`plugins/oh-my-teams/${file}`), /approval-relay\.md/);
 });
+test("every work type has a playbook that names its evidence and principles", () => {
+  const base = "plugins/oh-my-teams/references/work-methods/";
+  const index = read(`${base}README.md`);
+  const principles = read(`${base}principles.md`);
+  const types = [...index.matchAll(/^\| \[[^\]]+\]\(([a-z-]+\.md)\)/gm)];
+  assert.equal(types.length, 5);
+  for (const [, file] of types) {
+    const related = read(base + file).match(/\*\*관련 원칙:\*\* (.+)\./)?.[1];
+    assert.ok(related, `${file} names its principles`);
+    for (const name of related.split(", "))
+      assert.ok(principles.includes(`**${name}** (`), `${file}: ${name}`);
+  }
+  for (const skill of ["kickoff", "close"])
+    assert.ok(
+      read(`plugins/oh-my-teams/skills/${skill}/SKILL.md`).includes(
+        "references/work-methods/README.md",
+      ),
+    );
+});
 test("an isolated installation has all documents needed by its skills", (t) => {
   const installed = pluginFixture(t);
   assert.deepEqual(validatePlugin(installed), {

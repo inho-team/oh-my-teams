@@ -23,6 +23,6 @@ description: 단순화된 oh my teams 스킬과 Orca 워크트리 소유권의 �
 
 소유권과 이전 버전의 기록은 [세션 소유권 구조](../../references/architecture.md)를 참고한다.
 
-[작업 흐름](../../references/task-workflow.md)에서 수행 방식과 완료 근거를 확인한다.
+[작업 흐름](../../references/task-workflow.md)에서 수행 방식과 완료 근거를, [업무 유형별 수행 방식](../../references/work-methods/README.md)에서 유형별 플레이북을 확인한다.
 
 설치나 Orca 연결 상태가 의심되면 [환경 진단](../../references/diagnostics.md)에 따라 점검 항목별로 확인한다. 진단은 상태를 관측해 보고하는 절차이며, 수리는 진단 결과를 확인한 뒤 따로 수행한다.
