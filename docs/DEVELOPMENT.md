@@ -131,11 +131,11 @@ node scripts/documents.mjs html plugins/oh-my-teams/references/documents/status-
 
 `quality`의 마지막 단계는 스킬의 읽기 분량 검사다. `npm run reading:check`로 이 검사만 실행할 수 있으며 `--files`를 붙이면 스킬별 파일 목록도 출력한다. `validateReading(pluginRoot, { files, syntax, ceilings })`는 `{ status, unit, skills, findings }`를 반환한다. 각 스킬의 `characters`는 `SKILL.md`와 그 파일이 플러그인 안에서 직접 링크한 파일의 합계이며, 같은 대상의 반복 링크·외부 URL·조각만 있는 링크·플러그인 밖의 경로는 세지 않는다. 문자 수는 BOM을 제거하고 줄바꿈을 LF로 맞춘 뒤의 유니코드 코드 포인트 수다. 상한은 [reading-budget.json](../scripts/reading-budget.json)에 스킬 이름별로 기록하며, 설치된 스킬과 상한의 이름 집합이 다르면 실패한다. 스킬이 읽게 하는 분량을 줄이면 상한도 새 측정값으로 낮추고, 올려야 할 때에는 이유를 커밋 메시지와 [코드 품질 안내](CODE_QUALITY.md)에 남긴다. 잘못된 상한 파일과 파일 접근 오류는 진단으로 바꾸지 않고 예외로 전달한다.
 
-Jenkins의 Linux 단계는 OMT 전용 Colima 프로필을 사용한다. 기존 운영 전제는 `macmini` 에이전트의 실행 슬롯이 하나라는 것이지만 슬롯 수는 저장소 설정만으로 확인할 수 없다. `disableConcurrentBuilds()`만으로 서로 다른 브랜치 작업까지 직렬화된다고 가정하지 않는다. 실행 슬롯을 늘릴 때에는 프로필 공유를 막을 수단을 먼저 마련해야 한다. Linux 단계는 시작·이미지 빌드·컨테이너 실행·종료를 한 실행에서 처리하며 다른 프로젝트의 Colima 프로필을 종료하지 않는다.
+[GitHub Actions 워크플로](../.github/workflows/ci.yml)는 PR과 `main`의 push마다 Linux, macOS, Windows의 Node 22에서 `npm ci`와 `npm run verify`를 실행한다. 한 운영체제가 실패해도 나머지 검사를 계속하며, PR에 새 커밋을 올리면 이전 실행을 취소한다. PR 검사는 PR을 대상 브랜치에 병합한 커밋에서 실행된다.
 
-Linux 검사에는 체크아웃을 임시 tar 파일로 묶어 컨테이너의 표준 입력으로 전달한다. Jenkins 작업 공간이 외장 드라이브의 심볼릭 링크여도 Colima의 호스트 경로 마운트에 의존하지 않는다. macOS의 확장 속성과 AppleDouble 보조 파일은 생성하지 않는다. 압축 파일 생성과 컨테이너 실행의 실패를 각각 전파하며 임시 파일은 셸 종료 시 삭제한다. 검사 결과 파일은 컨테이너 밖으로 복사하지 않는다.
+`main`의 필수 검사로 사용할 이름은 `verify (linux)`와 `verify (macos)`이다. 이 이름은 저장소의 브랜치 보호 설정과 일치해야 하므로, 워크플로의 이름을 바꾸면 설정도 함께 바꾼다. Windows 검사는 필수가 아니지만 실패하면 원인을 확인한다.
 
-로컬과 두 CI 단계는 `npm run verify`를 공통으로 실행한다. 이 명령은 `lint`와 `test`를 순서대로 실행하며 `lint`에 소스·설치 문서·저장소 문서 품질과 읽기 분량, 포맷, 버전 동기화와 문서 카드 동기화 검사가 포함된다. 앞 검사가 실패하면 다음 명령으로 진행하지 않는다. Jenkins 플러그인을 사용하는 단계를 추가하기 전에는 실제 서버의 지원 여부를 확인한다. 설정 파일만 보고 단계 실행 성공을 추정하지 않는다.
+로컬과 모든 CI 작업은 `npm run verify`를 공통으로 실행한다. 이 명령은 `lint`와 `test`를 순서대로 실행하며 `lint`에 소스·설치 문서·저장소 문서 품질과 읽기 분량, 포맷, 버전 동기화와 문서 카드 동기화 검사가 포함된다. 앞 검사가 실패하면 다음 명령으로 진행하지 않는다. 설정 파일만 보고 단계 실행 성공을 추정하지 않는다.
 
 ## 수정과 검증
 
@@ -148,6 +148,6 @@ npm run lint
 npm test
 ```
 
-새 체크아웃에서는 먼저 `npm ci`를 실행한다. 버전을 바꾼 경우 `npm install`로 잠금 파일도 갱신한다. 병합 전에는 Jenkins의 Linux·macOS 결과를 확인한다. 검사 범위와 한계는 [코드와 스킬 검증](CODE_QUALITY.md)에 정리되어 있다.
+새 체크아웃에서는 먼저 `npm ci`를 실행한다. 버전을 바꾼 경우 `npm install`로 잠금 파일도 갱신한다. 병합 전에는 GitHub Actions의 Linux·macOS 결과를 확인한다. 검사 범위와 한계는 [코드와 스킬 검증](CODE_QUALITY.md)에 정리되어 있다.
 
 후속 개선은 [프로젝트 분석과 개선 계획](PROJECT_ANALYSIS.md)의 재현 입력과 완료 기준을 출발점으로 삼는다. `quality`는 `docs/`의 링크와 앵커를 검사하며, 한국어 문체와 문서 구성은 별도로 확인한다. Prettier는 Markdown 파일을 검사하지 않는다.

@@ -18,7 +18,7 @@
 
 버전의 정본은 `package.json`이다. 호환 가능한 변경은 부 버전 또는 수 버전을 올리고, 제품 계약을 바꾸는 비호환 변경은 사용자가 결정한 경우에만 주 버전을 올립니다. 버전을 바꾼 뒤 `npm install`과 `npm run sync`를 실행합니다. 여러 파일의 버전을 직접 고치지 않습니다.
 
-활성 `.mjs` 파일에는 모듈 JSDoc을 작성하고, 공개 export에는 인접 JSDoc과 `@param`·`@returns`를 붙입니다. 실행문은 180자를 넘기지 않습니다. 포맷은 Prettier가 결정하므로 `npm run format`을 실행합니다. 작업을 마치면 `npm run sync`, `npm run lint`, `npm test`를 실행하고, Jenkins의 Linux·macOS 검사 결과를 확인한 뒤 병합합니다. 새로 클론한 체크아웃에서는 먼저 `npm ci`를 실행합니다.
+활성 `.mjs` 파일에는 모듈 JSDoc을 작성하고, 공개 export에는 인접 JSDoc과 `@param`·`@returns`를 붙입니다. 실행문은 180자를 넘기지 않습니다. 포맷은 Prettier가 결정하므로 `npm run format`을 실행합니다. 작업을 마치면 `npm run sync`, `npm run lint`, `npm test`를 실행하고, GitHub Actions의 Linux·macOS 검사 결과를 확인한 뒤 병합합니다. 새로 클론한 체크아웃에서는 먼저 `npm ci`를 실행합니다.
 
 # 세션과 워크트리
 
