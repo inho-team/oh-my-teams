@@ -36,11 +36,11 @@ function linkedFiles(pluginRoot, file, files, syntax) {
   return targets;
 }
 
-function measureSkill(pluginRoot, skill, file, files, syntax) {
+function measureEntry(pluginRoot, skill, label, file, files, syntax) {
   const seen = new Set([files.realPath(file)]);
   const documents = [
     {
-      file: "SKILL.md",
+      file: label,
       characters: countCharacters(files.readText(file)),
     },
   ];
@@ -62,7 +62,8 @@ function measureSkill(pluginRoot, skill, file, files, syntax) {
 }
 
 /**
- * Measures every bundled skill together with the files its SKILL.md links directly.
+ * Measures every bundled skill and procedure together with the files each links directly.
+ * Procedures live in references/procedures and are named "procedures/<name>" in the result.
  * External URLs, fragment-only links, repeated targets and paths outside the plugin are not counted.
  * @param {string} pluginRoot - Installed plugin directory.
  * @param {import("./ports.mjs").FilesPort} files - Filesystem capabilities.
@@ -72,7 +73,7 @@ function measureSkill(pluginRoot, skill, file, files, syntax) {
 export function measureReading(pluginRoot, files, syntax) {
   const root = files.realPath(pluginRoot);
   const skillRoot = path.join(root, "skills");
-  return files
+  const skills = files
     .entries(skillRoot)
     .filter((item) => item.kind === "directory" && !item.name.startsWith("."))
     .map((item) => item.name)
@@ -81,8 +82,26 @@ export function measureReading(pluginRoot, files, syntax) {
       const file = path.join(skillRoot, skill, "SKILL.md");
       if (pathProblem(root, file, files) || files.kind(file) !== "file")
         return [];
-      return [measureSkill(root, skill, file, files, syntax)];
+      return [measureEntry(root, skill, "SKILL.md", file, files, syntax)];
     });
+  const procedureRoot = path.join(root, "references", "procedures");
+  if (pathProblem(root, procedureRoot, files)) return skills;
+  const procedures = files
+    .entries(procedureRoot)
+    .filter((item) => item.kind === "file" && item.name.endsWith(".md"))
+    .map((item) => item.name)
+    .sort()
+    .map((name) =>
+      measureEntry(
+        root,
+        `procedures/${path.basename(name, ".md")}`,
+        `references/procedures/${name}`,
+        path.join(procedureRoot, name),
+        files,
+        syntax,
+      ),
+    );
+  return [...skills, ...procedures];
 }
 
 function isCeiling(value) {

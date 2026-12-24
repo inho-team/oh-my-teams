@@ -161,7 +161,7 @@ HS의 `_진행.md`(단계 체크박스와 확인 지점 답 표)와 FT의 `story
 
 ### 3.1 누가 묻는가
 
-확인 지점의 질문은 **소유 세션만** 띄운다. [consult](../plugins/oh-my-teams/skills/consult/SKILL.md)는 서브에이전트가 `AskUserQuestion`이나 동등한 선택 창을 열지 않도록 정하고, Orca 워커 지침도 로컬 질문 창 대신 `orca orchestration ask`를 쓰게 한다. 따라서 단계 워커와 support는 결정이 필요하면 확인한 사실, 막힌 이유, 필요한 결정을 `ask`로 올리고 턴을 끝낸다. 소유 세션이 그 내용을 보기로 바꿔 사용자에게 묻고, 답을 진행 파일에 적은 뒤 워커에게 `reply`로 전달한다.
+확인 지점의 질문은 **소유 세션만** 띄운다. [consult](../plugins/oh-my-teams/references/procedures/consult.md)는 서브에이전트가 `AskUserQuestion`이나 동등한 선택 창을 열지 않도록 정하고, Orca 워커 지침도 로컬 질문 창 대신 `orca orchestration ask`를 쓰게 한다. 따라서 단계 워커와 support는 결정이 필요하면 확인한 사실, 막힌 이유, 필요한 결정을 `ask`로 올리고 턴을 끝낸다. 소유 세션이 그 내용을 보기로 바꿔 사용자에게 묻고, 답을 진행 파일에 적은 뒤 워커에게 `reply`로 전달한다.
 
 질문 형식은 HS와 FT가 같다. 선택 창에 보기 2~4개를 주고 권하는 보기를 맨 앞에 두며, 보기 이름 끝에 `(Recommended)`를 붙인다. 선택 창 도구가 없는 호스트에서는 같은 보기를 번호 목록으로 보여주고 번호로 답받는다(HS 꼭 지킬 것 2). 번호·문구 같은 자세한 내용만 대화로 받는다.
 
@@ -199,11 +199,11 @@ HS의 `_진행.md`(단계 체크박스와 확인 지점 답 표)와 FT의 `story
 | ④ 검수           | `qa-engineer`                                                             | `check/`                          | Codex · routine 또는 implementation | `auditor`: 보고서의 각 항목이 근거·확인 방법을 갖추었는지, 보고서가 고정 SHA와 맞는지 대조한다. 별도 관점이 필요하면 Agy로 `omd:designer-review`를 한 번 더 돌린다. |
 | 확인 지점 3 수정 | 원래 만든 역할(명세는 `product-planner`, 보드·프로토타입은 `ui-designer`) | 해당 경로                         | 원래 단계와 같다.                   | 다시 `qa-engineer`가 같은 측정을 반복한다.                                                                                                                          |
 
-배정은 [설치 역할 배정](../plugins/oh-my-teams/references/roles/README.md) 절차를 따른다. 소유 세션이 현재 워크트리 ID와 기준 SHA를 고정하고, 위 표의 편집 경로를 `paths`에 넣어 컴파일러로 명세를 만든 뒤 `orca orchestration worker-start --spec-file`에 넘긴다. 단계는 순서대로 진행하므로 같은 파일을 동시에 편집하는 워커는 없다. 실행 위치는 [kickoff](../plugins/oh-my-teams/skills/kickoff/SKILL.md)의 선호를 따른다. 한 기획서의 흐름은 순차 작업이므로 현재 워크트리를 기본으로 하고, 결과를 별도 브랜치·PR로 전달해야 하면 자식 워크트리를 연다.
+배정은 [설치 역할 배정](../plugins/oh-my-teams/references/roles/README.md) 절차를 따른다. 소유 세션이 현재 워크트리 ID와 기준 SHA를 고정하고, 위 표의 편집 경로를 `paths`에 넣어 컴파일러로 명세를 만든 뒤 `orca orchestration worker-start --spec-file`에 넘긴다. 단계는 순서대로 진행하므로 같은 파일을 동시에 편집하는 워커는 없다. 실행 위치는 [kickoff](../plugins/oh-my-teams/references/procedures/kickoff.md)의 선호를 따른다. 한 기획서의 흐름은 순차 작업이므로 현재 워크트리를 기본으로 하고, 결과를 별도 브랜치·PR로 전달해야 하면 자식 워크트리를 연다.
 
 ### 4.2 자기 결과를 자기가 승인하지 않는 구조
 
-- 각 단계의 산출물은 worker가 커밋한 고정 SHA로 넘긴다. 확인하는 support는 그 SHA를 읽으며, 만든 실행과 다른 실행 ID여야 한다. 같은 실행의 자기 점검("끝내기 전 확인")은 독립 확인으로 기록하지 않는다([consult](../plugins/oh-my-teams/skills/consult/SKILL.md) auditor 절).
+- 각 단계의 산출물은 worker가 커밋한 고정 SHA로 넘긴다. 확인하는 support는 그 SHA를 읽으며, 만든 실행과 다른 실행 ID여야 한다. 같은 실행의 자기 점검("끝내기 전 확인")은 독립 확인으로 기록하지 않는다([consult](../plugins/oh-my-teams/references/procedures/consult.md) auditor 절).
 - 검수(④)는 보드와 프로토타입을 만든 실행이 하지 않는다. HS·FT는 같은 세션이 만들고 검수했지만 OMT에서는 이 부분을 바꾼다.
 - 확인 지점 3에서 고친 뒤의 재측정도 고친 실행이 아니라 `qa-engineer`가 한다.
 - 소유 세션은 확인 결과를 조용히 고쳐 승인하지 않는다. support 원문을 보존하고, 지적을 해결한 새 커밋은 다시 확인받는다.
@@ -450,7 +450,7 @@ OMD는 OMT에 포함되지 않은 외부 의존성이다. 지휘 스킬은 ② �
 
 FT 기준에서 "낮음"이던 "명세가 정하지 않아 구현이 임시로 정한 동작"은 OMT에서 생기지 않아야 한다. 발견되면 "고칠 것 · 중간"으로 분류한다(임시 동작 금지 위반).
 
-`omd:designer-review`의 BLOCK·WARN·FYI는 원문 등급을 함께 적고, BLOCK은 높음, WARN은 중간, FYI는 참고로 옮긴다. OMT 검토 문서로 회신할 때는 [consult](../plugins/oh-my-teams/skills/consult/SKILL.md)의 `severity`에 맞춰 높음은 `high`, 중간은 `medium`, 낮음·참고는 `low`로 적는다.
+`omd:designer-review`의 BLOCK·WARN·FYI는 원문 등급을 함께 적고, BLOCK은 높음, WARN은 중간, FYI는 참고로 옮긴다. OMT 검토 문서로 회신할 때는 [consult](../plugins/oh-my-teams/references/procedures/consult.md)의 `severity`에 맞춰 높음은 `high`, 중간은 `medium`, 낮음·참고는 `low`로 적는다.
 
 ### 8.3 정량 측정 방법
 
@@ -477,7 +477,7 @@ HS 검토 파일의 절 구성(한눈에 보기, 고칠 것·맞출 것, 상태 
 
 1. `plugins/oh-my-teams/references/storyboard/`에 `LICENSE-storyboard-to-screen-highstand`와 `LICENSE-storyboard-to-screen-figmatutor2`를 원문 그대로 둔다.
 2. 같은 폴더의 `NOTICE.md`에 저장소 URL, 기준 커밋, 버전, 옮긴 파일과 OMT 쪽 대응 파일, 바꾼 점 요약을 표로 적는다.
-3. 각 신규 스킬의 본문 첫머리에 이미 있는 [fluent-korean](../plugins/oh-my-teams/skills/fluent-korean/SKILL.md)의 방식대로 `원문:`, `출처:` 줄과 `NOTICE.md` 링크를 둔다. 설치 문서의 링크는 플러그인 안에서 해결되어야 하므로(AI 작업 안내) 저장소 밖 경로로 연결하지 않는다.
+3. 각 신규 스킬의 본문 첫머리에 이미 있는 [fluent-korean](../plugins/oh-my-teams/references/fluent-korean/README.md)의 방식대로 `원문:`, `출처:` 줄과 `NOTICE.md` 링크를 둔다. 설치 문서의 링크는 플러그인 안에서 해결되어야 하므로(AI 작업 안내) 저장소 밖 경로로 연결하지 않는다.
 4. 스크립트를 옮기면(`measure.js` → `page-audit.js`) 파일 머리 JSDoc에 원본 경로와 커밋을 적는다.
 5. 예시 기획서 `example/ONDAY 화면설계서 v1.1.pdf`(약 1.5MB)는 저장소에 넣지 않고, 평가 때 HS 기준 커밋에서 내려받아 쓴다(11절 결정 6). 넣기로 하면 같은 고지를 적용한다.
 

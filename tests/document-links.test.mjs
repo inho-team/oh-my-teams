@@ -10,7 +10,7 @@ test("removed runtime commands are rejected in every installed Markdown document
   for (const file of [
     "references/architecture.md",
     "references/failure-handling.md",
-    "skills/kickoff/SKILL.md",
+    "skills/omt-mode/SKILL.md",
     "GUIDE.md",
   ]) {
     await t.test(file, (context) => {
@@ -81,8 +81,8 @@ test("local fragments cover Korean, duplicates, inline formatting, HTML IDs and 
 test("only real headings and HTML anchors count; skill YAML is excluded", (t) => {
   const plugin = pluginFixture(t);
   fs.appendFileSync(
-    path.join(plugin, "skills/kickoff/SKILL.md"),
-    "\n[false YAML heading](#name-kickoff)\n",
+    path.join(plugin, "skills/omt-mode/SKILL.md"),
+    "\n[false YAML heading](#name-omt-mode)\n",
   );
   const file = path.join(plugin, "references/anchors.md");
   fs.writeFileSync(

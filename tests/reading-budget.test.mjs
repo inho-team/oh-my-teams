@@ -24,9 +24,14 @@ test("the bundled plugin stays within the repository ceilings", () => {
   assert.deepEqual(report.findings, []);
   assert.equal(report.status, "passed");
   assert.equal(report.unit, "unicode-code-points");
-  assert.equal(report.skills.length, 12);
+  assert.equal(report.skills.length, 13);
   for (const item of report.skills) {
-    assert.equal(item.documents[0].file, "SKILL.md");
+    assert.equal(
+      item.documents[0].file,
+      item.skill.startsWith("procedures")
+        ? `references/${item.skill}.md`
+        : "SKILL.md",
+    );
     assert.equal(item.body, item.documents[0].characters);
     assert.equal(
       item.characters,
@@ -42,20 +47,26 @@ test("a new direct link raises only the linking skill and exceeds its ceiling", 
   const ceilings = sizes(before);
   fs.writeFileSync(path.join(plugin, "references/large.md"), "가".repeat(500));
   fs.appendFileSync(
-    skillFile(plugin, "status"),
+    skillFile(plugin, "omt-setup"),
     "\n[Large reference](../../references/large.md)\n",
   );
   const added = countCharacters(
     "\n[Large reference](../../references/large.md)\n",
   );
   const after = validateReading(plugin, { ceilings });
-  const expected = { ...ceilings, status: ceilings.status + 500 + added };
+  const expected = {
+    ...ceilings,
+    "omt-setup": ceilings["omt-setup"] + 500 + added,
+  };
   assert.deepEqual(sizes(after), expected);
   assert.equal(after.status, "failed");
   assert.equal(after.findings.length, 1);
-  assert.match(after.findings[0], /^status: reads \d+ characters, ceiling \d+/);
+  assert.match(
+    after.findings[0],
+    /^omt-setup: reads \d+ characters, ceiling \d+/,
+  );
   const largest = after.skills
-    .find((item) => item.skill === "status")
+    .find((item) => item.skill === "omt-setup")
     .documents.reduce((left, right) =>
       right.characters > left.characters ? right : left,
     );
@@ -66,18 +77,18 @@ test("a new direct link raises only the linking skill and exceeds its ceiling", 
 
 test("repeated, external, fragment-only and missing links add no linked file", (t) => {
   const plugin = pluginFixture(t);
-  const file = skillFile(plugin, "help");
+  const file = skillFile(plugin, "omt-help");
   const linked = (report) =>
-    report.skills.find((item) => item.skill === "help").documents.length;
+    report.skills.find((item) => item.skill === "omt-help").documents.length;
   const before = linked(validateReading(plugin, { ceilings: {} }));
   fs.appendFileSync(
     file,
     [
       "",
-      "[again](../../references/architecture.md)",
-      "[fragment](../../references/architecture.md#소유권)",
-      "[query](../../references/architecture.md?view=1)",
-      "[self](#oh-my-teams-도움말)",
+      "[again](../../references/work-methods/README.md)",
+      "[fragment](../../references/work-methods/README.md#출처)",
+      "[query](../../references/work-methods/README.md?view=1)",
+      "[self](#도움말)",
       "[itself](SKILL.md)",
       "[external](https://example.invalid/document.md)",
       "[missing](../../references/missing.md)",
@@ -94,17 +105,17 @@ test("repeated, external, fragment-only and missing links add no linked file", (
 test("a link that leaves the plugin is not measured", (t) => {
   const plugin = pluginFixture(t);
   fs.writeFileSync(path.join(plugin, "..", "outside.md"), "x".repeat(900));
-  const before = sizes(validateReading(plugin, { ceilings: {} })).help;
+  const before = sizes(validateReading(plugin, { ceilings: {} }))["omt-help"];
   const link = "\n[outside](../../../outside.md)\n";
-  fs.appendFileSync(skillFile(plugin, "help"), link);
-  const after = sizes(validateReading(plugin, { ceilings: {} })).help;
+  fs.appendFileSync(skillFile(plugin, "omt-help"), link);
+  const after = sizes(validateReading(plugin, { ceilings: {} }))["omt-help"];
   assert.equal(after, before + countCharacters(link));
 });
 
 test("line endings and a byte order mark do not change the measurement", (t) => {
   const plugin = pluginFixture(t);
   const before = sizes(validateReading(plugin, { ceilings: {} }));
-  for (const skill of ["kickoff", "status"]) {
+  for (const skill of ["omt-mode", "omt-setup"]) {
     const file = skillFile(plugin, skill);
     const source = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
     fs.writeFileSync(file, `﻿${source.replaceAll("\n", "\r\n")}`);
@@ -143,14 +154,14 @@ test("ceilings must cover exactly the installed skills with valid numbers", () =
 test("lowering one ceiling fails only that skill and reports the applied ceiling", (t) => {
   const plugin = pluginFixture(t);
   const ceilings = sizes(validateReading(plugin, { ceilings: {} }));
-  const lowered = { ...ceilings, kickoff: ceilings.kickoff - 1 };
+  const lowered = { ...ceilings, "omt-mode": ceilings["omt-mode"] - 1 };
   const report = validateReading(plugin, { ceilings: lowered });
   assert.equal(report.status, "failed");
   assert.equal(report.findings.length, 1);
-  assert.ok(report.findings[0].startsWith("kickoff: reads "));
+  assert.ok(report.findings[0].startsWith("omt-mode: reads "));
   assert.equal(
-    report.skills.find((item) => item.skill === "kickoff").ceiling,
-    lowered.kickoff,
+    report.skills.find((item) => item.skill === "omt-mode").ceiling,
+    lowered["omt-mode"],
   );
 });
 
@@ -163,5 +174,5 @@ test("the command line prints the report and succeeds for the bundled plugin", (
   const report = JSON.parse(result.stdout);
   assert.equal(report.status, "passed");
   assert.deepEqual(report.findings, []);
-  assert.equal(report.skills.length, 12);
+  assert.equal(report.skills.length, 13);
 });

@@ -6,18 +6,11 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 | 스킬 | 동작 |
 |---|---|
-| `kickoff` | 기본 브랜치를 유지하면서 구현을 배정하거나 협업을 시작·재개한다. |
-| `consult` | advisor·lawyer·auditor 목적의 전문 서브에이전트에게 좁은 검토를 맡긴다. |
-| `status` | Orca 세션과 워크트리, Git 상태를 함께 확인한다. |
-| `close` | 결과를 검증·전달하고 안전한 자식 워크트리를 회수한다. |
-| `disband` | 실패하거나 취소된 작업의 복구 가능한 결과를 보존한다. |
-| `help` | 스킬의 사용 시점을 안내한다. |
-| `fluent-korean` | 한국어 문서와 보고서의 문체를 점검한다. |
-| `storyboard` | 기획서부터 화면 명세·HTML 보드·프로토타입·검수까지 단계와 확인 지점을 지휘한다. |
-| `screen-spec` | 기획서를 읽고 근거와 미정 항목을 포함한 화면 명세를 만든다. |
-| `screen-board` | DESIGN.md의 토큰으로 HTML 상태 보드를 만든다. |
-| `screen-prototype` | 승인한 보드와 명세를 바탕으로 정적 프로토타입을 만든다. |
-| `screen-check` | 명세와 보드, 프로토타입을 측정하고 대조한다. |
+| `omt-mode` | 업무를 시작·배정·검토·전달·중단한다. 기획서로 화면을 만들거나 한국어 문서를 다듬을 때도 사용한다. |
+| `omt-setup` | 실행 환경을 점검하고 업무별 에이전트·모델·추론 강도를 설정한다. |
+| `omt-help` | 사용법과 절차 목록, 이전 명령과의 대응을 안내한다. |
+
+`omt-mode`는 요청에 맞는 [절차](plugins/oh-my-teams/references/procedures/)와 [업무 유형 플레이북](plugins/oh-my-teams/references/work-methods/README.md)만 골라 읽는다.
 
 작업은 세 단계로 나눈다. 단계의 조건과 회신 경로는 [코디네이터와 브랜치 단계](plugins/oh-my-teams/references/architecture.md#코디네이터와-브랜치-단계)에 있다.
 
@@ -51,6 +44,8 @@ Claude Code와 Codex에서 사용하는 Orca 중심 팀 작업 스킬이다. **�
 
 3.15.0에서는 조사·버그 수정·기능·리팩터링·성능 개선의 [유형별 플레이북과 엔지니어링 판단 원칙](plugins/oh-my-teams/references/work-methods/README.md)을 추가하고, 독립 검토가 필요한 변경과 지적을 증명하는 기준을 정했다. 플레이북과 원칙은 MIT 라이선스인 [pstack](https://github.com/cursor/plugins/tree/main/pstack)을 번역하고 줄인 것이다.
 
+4.0.0은 비호환 변경이다. 스킬 12개를 `omt-mode`, `omt-setup`, `omt-help` 세 개로 줄였다. `help`는 `omt-help`가 대신하고, 나머지 스킬의 내용은 내부 절차로 옮겨 `omt-mode`가 불러온다. `/kickoff`나 `/storyboard`처럼 이전 이름으로 직접 호출할 수 없으므로, `omt-mode`에 원하는 일이나 이전 이름을 말한다. 대응표는 [omt-help](plugins/oh-my-teams/skills/omt-help/SKILL.md)에 있다.
+
 ## 설치
 
 이 저장소를 로컬 마켓플레이스로 추가하고 플러그인을 설치한다. Claude Code 또는 Codex 중 사용하는 호스트에 해당하는 명령만 실행한다.
@@ -65,7 +60,7 @@ codex plugin marketplace add /absolute/path/to/oh-my-teams
 codex plugin add oh-my-teams@oh-my-teams
 ```
 
-Orca와 Git을 사용할 수 있어야 한다. 플러그인은 사용자 설정 파일에 직접 쓰지 않으며 모델 라우터나 OpenCodex 설치 없이 동작한다. 설치한 플러그인에서 Node.js 22.13 이상이 필요한 기능은 [티켓 CLI](plugins/oh-my-teams/references/tickets.md)다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
+Orca와 Git을 사용할 수 있어야 한다. 플러그인은 `omt-setup`이 사용자의 허가를 받아 저장하는 `~/.agents/omt-models.md` 외에 사용자 설정 파일을 직접 쓰지 않으며 모델 라우터나 OpenCodex 설치 없이 동작한다. 설치한 플러그인에서 Node.js 22.13 이상이 필요한 기능은 [티켓 CLI](plugins/oh-my-teams/references/tickets.md)다. 설치한 스킬은 새 에이전트 대화에서 사용한다.
 
 ## 2.x에서 변경된 점
 
@@ -80,7 +75,7 @@ npm run sync
 npm run verify
 ```
 
-`npm run verify`는 로컬과 GitHub Actions의 Linux·macOS·Windows 검사에서 공통으로 사용하는 진입점이며 린트와 테스트를 실행한다. `npm run quality`는 활성 소스·스킬과 설치 문서, 저장소 README·AGENTS·`docs/`·`evals/`의 링크와 앵커를 검사한다. 스킬마다 `SKILL.md`와 직접 링크한 파일의 문자 수가 정해진 상한을 넘지 않는지도 확인한다. 설치 문서의 모든 로컬 링크는 플러그인 안에서 해결돼야 한다. `npm test`는 플러그인 폴더만 복사한 설치 구조도 확인한다. `npm run sync`는 `package.json`의 버전을 마켓플레이스와 플러그인 매니페스트에 반영한다. `npm run cards`는 스키마와 문서 규칙에서 작성 카드를 다시 생성한다.
+`npm run verify`는 로컬과 GitHub Actions의 Linux·macOS·Windows 검사에서 공통으로 사용하는 진입점이며 린트와 테스트를 실행한다. `npm run quality`는 활성 소스·스킬과 설치 문서, 저장소 README·AGENTS·`docs/`·`evals/`의 링크와 앵커를 검사한다. 진입점과 절차마다 해당 문서와 직접 링크한 파일의 문자 수가 정해진 상한을 넘지 않는지도 확인한다. 설치 문서의 모든 로컬 링크는 플러그인 안에서 해결돼야 한다. `npm test`는 플러그인 폴더만 복사한 설치 구조도 확인한다. `npm run sync`는 `package.json`의 버전을 마켓플레이스와 플러그인 매니페스트에 반영한다. `npm run cards`는 스키마와 문서 규칙에서 작성 카드를 다시 생성한다.
 
 개발 모듈의 책임과 공통 함수 사용법은 [개발 도구와 공통 예제](docs/DEVELOPMENT.md)에 정리했다. 실행 가능한 예제도 `npm test`에서 함께 검사한다.
 

@@ -8,7 +8,7 @@
 | `scripts/core/repository-documents.mjs` | 저장소 README·선택적 AGENTS·`docs/`·`evals/`를 수집하고 기존 링크 검사에 저장소 경계를 전달한다. |
 | `scripts/core/plugin-validation.mjs` | 검사 순서와 스킬 집합·메타데이터 규칙, 최종 보고서를 담당한다. |
 | `scripts/core/plugin-paths.mjs`, `plugin-documents.mjs` | 경로의 경계와 탐색 정책, 매니페스트 진입점, 로컬 링크를 검사한다. |
-| `scripts/core/reading-budget.mjs` | 스킬마다 `SKILL.md`와 직접 링크한 파일의 문자 수를 계산하고 [스킬별 상한](../scripts/reading-budget.json)과 비교한다. |
+| `scripts/core/reading-budget.mjs` | 진입점의 `SKILL.md`와 `references/procedures/`의 절차마다 그 문서와 직접 링크한 파일의 문자 수를 계산하고 [스킬별 상한](../scripts/reading-budget.json)과 비교한다. |
 | `scripts/core/version-sync.mjs` | 모든 입력을 읽고 검증한 뒤 버전 변경 계획을 만들고 적용한다. |
 | `scripts/core/source-quality.mjs` | 파싱된 소스에서 JSDoc, 줄 길이, 의존성 방향과 순환 참조, 테스트의 파일형 경로 정규식을 검사한다. |
 | `scripts/core/ports.mjs` | 파일 접근·문서 파서·JavaScript 분석·버전 문법·보고서의 구조적 계약을 정의한다. |
@@ -129,7 +129,7 @@ node scripts/documents.mjs html plugins/oh-my-teams/references/documents/status-
 
 `npm run quality`는 먼저 JavaScript 소스를 검사한 뒤 설치 패키지를 검사한다. 소스 검사는 상태 디렉터리와 `node_modules`·`.git`을 제외한 `.mjs`를 수집하고, 파싱된 구문 트리와 주석 위치로 모듈 JSDoc, 공개 함수의 인자·반환 설명, 실행문 줄 길이와 의존성을 확인한다. 허용되지 않은 계층의 모듈, 계산된 import, 누락된 로컬 import와 순환 참조도 실패로 보고한다. 새 파일도 커밋 전부터 검사한다. 이 검사는 정적 규칙이며 주석의 의미나 모든 동적 실행을 검증하는 보안 격리 장치는 아니다.
 
-`quality`의 마지막 단계는 스킬의 읽기 분량 검사다. `npm run reading:check`로 이 검사만 실행할 수 있으며 `--files`를 붙이면 스킬별 파일 목록도 출력한다. `validateReading(pluginRoot, { files, syntax, ceilings })`는 `{ status, unit, skills, findings }`를 반환한다. 각 스킬의 `characters`는 `SKILL.md`와 그 파일이 플러그인 안에서 직접 링크한 파일의 합계이며, 같은 대상의 반복 링크·외부 URL·조각만 있는 링크·플러그인 밖의 경로는 세지 않는다. 문자 수는 BOM을 제거하고 줄바꿈을 LF로 맞춘 뒤의 유니코드 코드 포인트 수다. 상한은 [reading-budget.json](../scripts/reading-budget.json)에 스킬 이름별로 기록하며, 설치된 스킬과 상한의 이름 집합이 다르면 실패한다. 스킬이 읽게 하는 분량을 줄이면 상한도 새 측정값으로 낮추고, 올려야 할 때에는 이유를 커밋 메시지와 [코드 품질 안내](CODE_QUALITY.md)에 남긴다. 잘못된 상한 파일과 파일 접근 오류는 진단으로 바꾸지 않고 예외로 전달한다.
+`quality`의 마지막 단계는 스킬의 읽기 분량 검사다. `npm run reading:check`로 이 검사만 실행할 수 있으며 `--files`를 붙이면 스킬별 파일 목록도 출력한다. `validateReading(pluginRoot, { files, syntax, ceilings })`는 `{ status, unit, skills, findings }`를 반환한다. `skills`에는 진입점과 `procedures/<이름>`으로 표시한 절차가 함께 들어 있다. 각 항목의 `characters`는 해당 문서와 그 파일이 플러그인 안에서 직접 링크한 파일의 합계이며, 같은 대상의 반복 링크·외부 URL·조각만 있는 링크·플러그인 밖의 경로는 세지 않는다. 문자 수는 BOM을 제거하고 줄바꿈을 LF로 맞춘 뒤의 유니코드 코드 포인트 수다. 상한은 [reading-budget.json](../scripts/reading-budget.json)에 스킬 이름별로 기록하며, 설치된 스킬과 상한의 이름 집합이 다르면 실패한다. 스킬이 읽게 하는 분량을 줄이면 상한도 새 측정값으로 낮추고, 올려야 할 때에는 이유를 커밋 메시지와 [코드 품질 안내](CODE_QUALITY.md)에 남긴다. 잘못된 상한 파일과 파일 접근 오류는 진단으로 바꾸지 않고 예외로 전달한다.
 
 [GitHub Actions 워크플로](../.github/workflows/ci.yml)는 PR과 `main`의 push마다 Linux, macOS, Windows의 Node 22에서 `npm ci`와 `npm run verify`를 실행한다. 한 운영체제가 실패해도 나머지 검사를 계속하며, PR에 새 커밋을 올리면 이전 실행을 취소한다. PR 검사는 PR을 대상 브랜치에 병합한 커밋에서 실행된다.
 
